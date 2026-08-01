@@ -100,6 +100,14 @@ Gemini AI, Claude (Anthropic), Prompt Engineering, VS Code, Postman, Git, GitHub
 
 ## Blog Posts
 
+### How to Secure Your Linux VPS: A Developer's Checklist — Everything I Wish I Knew
+- URL: https://www.abids.tech/blog/how-to-secure-linux-vps
+- Published: August 1, 2026 | Last Modified: August 1, 2026
+- Category: DevOps & Deployment
+- Tags: vps-security, linux, ssh, nginx, devops, ubuntu-server, fail2ban, ufw, ssh-keys, server-hardening
+
+The exact security hardening checklist run on an Ubuntu 24.04 VPS after discovering hundreds of brute-force SSH login attempts in the auth logs. Covers 9 steps: creating a non-root user with sudo, SSH key authentication (ed25519) with password auth disabled, changing the default SSH port (port 22 obfuscation), UFW firewall setup with default deny incoming, Fail2Ban installation and configuration (3 retries, 1-hour ban, 10-minute window), enabling automatic security updates via unattended-upgrades, auditing open ports with ss -tlnp, locking .env file permissions to 600, and optional SSH login notifications. Concludes with a complete security state summary and three core lessons: deployment and security are separate steps, SSH keys eliminate an entire attack class, and the principle of least exposure.
+
 ### How to Deploy a MERN Stack App on VPS with Nginx, PM2 and SSL — Everything I Learned
 - URL: https://www.abids.tech/blog/how-to-deploy-mern-stack-app-on-vps
 - Published: June 16, 2026 | Last Modified: June 21, 2026

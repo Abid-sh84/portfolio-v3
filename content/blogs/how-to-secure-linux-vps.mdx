@@ -1,0 +1,448 @@
+---
+title: "How to Secure Your Linux VPS: A Developer's Checklist — Everything I Wish I Knew"
+description: "After deploying my full-stack app on a Ubuntu VPS, I realized I had left the server wide open. This is the exact security hardening checklist I ran through — SSH keys, UFW firewall, Fail2Ban, and more. Every step explained honestly."
+date: "2026-08-01"
+lastModified: "2026-08-01"
+author: "Abid Shaikh"
+category: "DevOps & Deployment"
+tags: ["vps-security", "linux", "ssh", "nginx", "devops", "ubuntu-server", "fail2ban", "ufw", "ssh-keys", "server-hardening"]
+coverImage: "/vps-security-checklist.webp"
+featured: true
+readTime: "15 min read"
+---
+
+> **TL;DR:** Deploying your app is step one. Securing the server it runs on is step two — and most developers skip it entirely. This post documents the exact security checklist I ran through on my Ubuntu VPS after getting my full-stack app live. SSH hardening, UFW firewall, Fail2Ban, automatic updates, and more. Every step explained so you understand what it does and why it matters.
+
+---
+
+## The Moment I Realized My Server Was Wide Open
+
+I got my full-stack app live. Nginx configured, PM2 running, SSL working, custom domain pointing correctly. I felt genuinely proud of myself. Told myself I was done.
+
+I was absolutely not done.
+
+About a week later, I was poking around the server out of boredom and ran:
+
+```bash
+sudo cat /var/log/auth.log | grep "Failed password"
+```
+
+My terminal filled up. Hundreds of lines — failed login attempts, all targeting SSH, coming from IP addresses I'd never seen. Brazil, Russia, China, Netherlands. Dozens of different IPs, hammering away around the clock.
+
+My server hadn't been compromised. But it wasn't protected either. It was just lucky that none of those password guesses had worked yet.
+
+That was the moment I stopped treating security as "something I'd do later" and actually sat down to lock the server down. This post is everything I did, in the order I did it, with the actual commands I ran and my honest thoughts at each step.
+
+---
+
+## What I'm Covering Here
+
+Quick note before we start — this isn't a generic "here are 10 security tips" post. These are the exact steps I ran on my Ubuntu 24.04 VPS after seeing those auth logs. I'll show you the commands and explain why each one matters, because doing something you don't understand is a great way to lock yourself out of your own server.
+
+The checklist:
+
+1. Create a non-root user
+2. Set up SSH key authentication (and disable passwords)
+3. Change the default SSH port
+4. Configure UFW firewall properly
+5. Install and configure Fail2Ban
+6. Enable automatic security updates
+7. Audit what's actually listening on your server
+8. Lock down your .env files
+9. Set up a login notification (optional, but I'm glad I did it)
+
+Let's go through each one.
+
+---
+
+## Step 1: Stop Using Root for Everything
+
+The very first thing I did was create a regular user account. Because up until that point I'd been logging in as `root` for everything, which, in hindsight, is a terrible habit.
+
+Root is the superuser on any Linux system. If someone gets root access, they get everything — every file, every secret, every process. There's no "undo". No safety net.
+
+```bash
+adduser abid
+usermod -aG sudo abid
+```
+
+From that point I logged in as `abid`. When I needed to do something that required elevated permissions, I used `sudo` and typed my password. Root stayed locked away.
+
+It felt slightly inconvenient at first — I kept forgetting to type `sudo` in front of things. But it's the right habit.
+
+> **Why this matters:** If an attacker somehow guesses your user password, they still can't do serious damage without the sudo password. Root access skips that layer entirely. Disabling root login closes the highest-risk door first.
+
+---
+
+## Step 2: SSH Key Authentication — The Most Important Step
+
+This is the one that actually matters. I'd argue everything else on this list is secondary to this.
+
+Before setting this up, my server used password authentication over SSH. Which means anyone could try to log in just by guessing passwords — and as my auth logs showed, plenty of bots were doing exactly that, thousands of times a day.
+
+SSH keys work differently. You generate a key pair: a private key that stays on your machine and a public key that goes on the server. To log in, your machine proves it has the private key. There's no password involved. There's nothing to brute force.
+
+On my local machine, I generated a key:
+
+```bash
+ssh-keygen -t ed25519 -C "my-vps-key"
+```
+
+I used `ed25519` because it's the modern standard — faster and more secure than RSA.
+
+Then I copied the public key to the server:
+
+```bash
+ssh-copy-id abid@your-server-ip
+```
+
+Tested that key-based login worked before touching anything else:
+
+```bash
+ssh abid@your-server-ip
+```
+
+It logged me in without asking for a password. That's the confirmation I needed. Now I could safely disable password authentication.
+
+```bash
+sudo nano /etc/ssh/sshd_config
+```
+
+I changed these three lines:
+
+```
+PasswordAuthentication no
+PermitRootLogin no
+PubkeyAuthentication yes
+```
+
+Then restarted SSH:
+
+```bash
+sudo systemctl restart sshd
+```
+
+> **Don't close your current terminal session until you've tested key login in a new terminal window.** Seriously. If keys don't work and you close your session, you're locked out with no way back in except using your VPS provider's web console. Test in a second terminal first, then close the original.
+
+> **Why this matters:** With password auth disabled, brute force attacks become completely pointless. There's no password to guess. The only way in is with the private key — which never leaves your machine.
+
+---
+
+## Step 3: Change the Default SSH Port
+
+SSH listens on port 22. Every bot, every scanner, every automated attack tool on the internet knows this. Changing it doesn't stop a determined attacker — anyone can run a port scan. But it immediately cuts out the vast majority of automated garbage that only targets port 22.
+
+After making this change, my auth logs went from hundreds of failed attempts per day to almost nothing. It's not security through obscurity as a primary defense — it's reducing noise so you can focus on what matters.
+
+```bash
+sudo nano /etc/ssh/sshd_config
+```
+
+Change:
+
+```
+Port 22
+```
+
+To something non-obvious, like:
+
+```
+Port 2222
+```
+
+**Before you restart SSH**, allow the new port through the firewall:
+
+```bash
+sudo ufw allow 2222/tcp
+sudo systemctl restart sshd
+```
+
+Now connect with:
+
+```bash
+ssh -p 2222 abid@your-server-ip
+```
+
+> **Lesson from experience:** I once restarted SSH after changing the port without updating the firewall rule first. The firewall blocked the new port. I was locked out until I used the VPS provider's emergency web console to fix it. Allow the port first. Restart SSH second. Don't skip that order.
+
+---
+
+## Step 4: Configure UFW Firewall
+
+I wrote about UFW in my [deployment post](/blog/how-to-deploy-mern-stack-app-on-vps) — specifically about the moment it warned me that enabling it would disrupt existing SSH connections and I genuinely didn't know what to do. Now I actually understand it, so let me explain properly.
+
+UFW is a firewall. It controls which ports your server accepts connections on. By default, a fresh Ubuntu server has no rules — every port is wide open. That's the wrong starting point for any production server.
+
+Here's the setup I ended up with:
+
+```bash
+# Block everything incoming by default
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+
+# Allow your custom SSH port
+sudo ufw allow 2222/tcp
+
+# Allow HTTP and HTTPS (for Nginx)
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+
+# Enable the firewall
+sudo ufw enable
+
+# Check what got allowed
+sudo ufw status verbose
+```
+
+The output of `ufw status verbose` should list exactly the three ports you allowed. If you see anything else, investigate it.
+
+One thing I want to call out specifically: **do not open port 27017 for MongoDB**, even if you think you need to access it from your laptop. MongoDB on `0.0.0.0:27017` means anyone on the internet can connect to your database. This exact misconfiguration has caused major real-world data breaches. I'll mention the right way to do it in the FAQ at the end.
+
+> **Why this matters:** Every open port is an attack surface. A tight firewall means fewer ways in. The goal isn't to block legitimate traffic — it's to make sure only the traffic you explicitly need can reach your server.
+
+---
+
+## Step 5: Install Fail2Ban
+
+Here's the thing about changing the SSH port and disabling passwords — bots will still find your port eventually (they do port scans) and they'll still try to connect. With password auth disabled, those attempts don't get them anywhere, but they're still noise.
+
+Fail2Ban is what cleans that up. It watches your log files and automatically bans IPs that show signs of attack. After 3 failed attempts in 10 minutes, the IP gets blocked for an hour. Simple, effective.
+
+```bash
+sudo apt install fail2ban -y
+```
+
+Don't edit the main config file directly — Fail2Ban updates will overwrite it. Create a local copy instead:
+
+```bash
+sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
+sudo nano /etc/fail2ban/jail.local
+```
+
+Find the `[sshd]` section and set it up for your SSH port:
+
+```ini
+[sshd]
+enabled = true
+port = 2222
+filter = sshd
+logpath = /var/log/auth.log
+maxretry = 3
+bantime = 3600
+findtime = 600
+```
+
+`bantime = 3600` is 1 hour in seconds. `findtime = 600` is the 10-minute window. Adjust these if you want — I've seen setups with 24-hour bans and windows of just 2 minutes.
+
+Start it up:
+
+```bash
+sudo systemctl start fail2ban
+sudo systemctl enable fail2ban
+```
+
+Check what it's already caught:
+
+```bash
+sudo fail2ban-client status sshd
+```
+
+I ran this about two hours after installing it. It had already banned over 30 IPs. That was satisfying.
+
+> **Why this matters:** Fail2Ban turns brute force attempts into dead ends. After three tries, the attacker can't even reach your SSH port for an hour. Automated scanners move on. It's not a perfect defense but it makes your server a much less attractive target.
+
+---
+
+## Step 6: Automatic Security Updates
+
+This one embarrassed me a bit, because I realized I'd been meaning to keep the server updated manually and had just... not done it. I'd SSH in, do what I needed to do, and log out. Weeks would go by without running `apt upgrade`.
+
+Outdated packages mean known vulnerabilities — documented, public, exploitable. The fix is easy:
+
+```bash
+sudo apt install unattended-upgrades -y
+sudo dpkg-reconfigure --priority=low unattended-upgrades
+```
+
+When the prompt comes up, select Yes. This doesn't update every package automatically — just security-critical ones. Your app won't suddenly break because Node.js upgraded itself. Only packages flagged as security patches get installed.
+
+You can verify the config:
+
+```bash
+sudo nano /etc/apt/apt.conf.d/50unattended-upgrades
+```
+
+Make sure the `Allowed-Origins` section includes security repos for your Ubuntu version. For Ubuntu 24.04 it should have entries for `jammy-security` or `noble-security` depending on the codename.
+
+> **Why this matters:** An unpatched server is a server with documented holes. Unattended upgrades handle this automatically so you don't have to remember.
+
+---
+
+## Step 7: Actually Look at What's Listening
+
+This took me about two minutes and taught me something I hadn't thought about.
+
+```bash
+sudo ss -tlnp
+```
+
+This shows every process that's listening for network connections and which address it's bound to. When I ran it, I saw:
+
+```
+State    Recv-Q  Send-Q  Local Address:Port
+LISTEN   0       128     0.0.0.0:80
+LISTEN   0       128     0.0.0.0:443
+LISTEN   0       128     0.0.0.0:2222
+LISTEN   0       511     127.0.0.1:27017   ← MongoDB
+LISTEN   0       511     127.0.0.1:5000    ← Express
+```
+
+The key distinction is `0.0.0.0` vs `127.0.0.1`. Services on `0.0.0.0` are accessible from the internet. Services on `127.0.0.1` only accept connections from the same machine.
+
+My MongoDB was on `127.0.0.1` — only the backend running on the same server can reach it. My Express server was the same. Both correct.
+
+If I'd seen MongoDB on `0.0.0.0:27017`, that would've been a serious problem. That's the configuration that causes the breach headlines.
+
+> **Why this matters:** This audit tells you exactly what your server looks like from the outside. It takes two minutes and can reveal services that are inadvertently public.
+
+---
+
+## Step 8: Lock Down Your .env Files
+
+I know this sounds basic. But I got this wrong initially and only caught it when I was going through the checklist.
+
+Your `.env` contains everything — database connection strings, JWT secrets, API keys, Firebase credentials. These should never be readable by anyone except the owner.
+
+Check your current permissions:
+
+```bash
+ls -la /var/www/yourapp/.env
+```
+
+What you want to see:
+
+```
+-rw------- 1 abid abid 487 Jun 16 14:22 .env
+```
+
+That's `600` — owner can read and write, nobody else can do anything. If you see `644` or `664`, fix it:
+
+```bash
+chmod 600 /var/www/yourapp/.env
+```
+
+Also double check that `.env` is in your `.gitignore` and has never been committed to your repository. If it has been pushed at any point — even if you deleted it later — you need to rotate every single key in it. Git history is public. GitHub's secret scanning catches some of this but not everything.
+
+---
+
+## Step 9: Login Notifications (Optional, But I Like Having Them)
+
+This last one isn't strictly security hardening — it's more about awareness. I wanted to know if anyone (or anything) was logging into my server.
+
+The quick version is to log every login to a file:
+
+```bash
+echo "$(date) - Login from $SSH_CLIENT" >> /var/log/ssh_logins.log
+```
+
+Add that to `/etc/bash.bashrc` and every SSH session will append a line. You can check it anytime:
+
+```bash
+cat /var/log/ssh_logins.log
+```
+
+If you want email alerts, you can set up `mailutils` and pipe to `mail`, though that's a whole separate setup depending on your SMTP provider. The log file approach works fine for most cases — I just check it occasionally as a sanity test.
+
+---
+
+## What the Server Looks Like Now
+
+After going through all of this, here's where things landed:
+
+```
+SSH:
+- Root login disabled
+- Password authentication off (keys only)
+- Running on port 2222 (not 22)
+- Fail2Ban banning after 3 failed attempts
+
+Firewall (UFW):
+- Default deny incoming
+- Only 80, 443, 2222 open to the internet
+- MongoDB on localhost only
+- Express on localhost only
+
+System:
+- Automatic security updates running
+- Non-root user for all SSH sessions
+- .env files at 600 permissions
+
+Monitoring:
+- auth.log tracks all activity
+- fail2ban-client status shows banned IPs
+- SSH login log for quick sanity checks
+- ss -tlnp for port audits anytime
+```
+
+---
+
+## Three Things That Actually Stuck With Me
+
+**1. Deployment and security are completely separate things.**
+Every deployment tutorial I followed ended when the app was live. None of them mentioned security. But getting the app running and securing the server it runs on are two different skill sets. I had to deliberately go back and treat security as its own step, not an afterthought.
+
+**2. SSH keys eliminate an entire attack class.**
+Hundreds of brute-force attempts a day were completely irrelevant once I disabled password auth. Not "harder to do" — completely irrelevant. There's no password to guess. This single change matters more than everything else on this list combined.
+
+**3. The smaller your attack surface, the less you have to worry about.**
+Fewer open ports, fewer running services, fewer privileged accounts — each one you remove is an attack vector that no longer exists. The goal isn't to defend everything. It's to have as little to defend as possible.
+
+---
+
+## Wrapping Up
+
+My app is still running in production, and now I'm not just lucky it hasn't been compromised — I've actually done something about it.
+
+Honestly, going through this checklist took about an hour. That's it. It's not a massive undertaking. The hardest part was accepting that deployment wasn't the finish line and actually making time to do this.
+
+If you've got a VPS running a deployed app that you've never hardened — run through this checklist. You'll feel better about it after.
+
+---
+
+*If you're at the deployment stage and haven't gone through the full process yet, I wrote about every mistake I made [deploying a MERN stack app on a VPS with Nginx and PM2](/blog/how-to-deploy-mern-stack-app-on-vps). It's messy and honest and covers everything from setting up SSH keys for private GitHub repos to the moment I accidentally broke my Nginx config.*
+
+---
+
+## Frequently Asked Questions
+
+### Do I really need to secure my VPS if it only runs a personal project?
+
+Yes, and here's the honest reason: bots don't care what your server runs. They scan every public IP on the internet looking for open ports and known vulnerabilities. If they find an unsecured server, they'll use it — to send spam, mine cryptocurrency, or attack other servers. Your personal project is just an address on the internet to them. The steps here take about an hour.
+
+### Is changing the SSH port actually worth it?
+
+It doesn't stop a determined attacker — a port scan finds it. But it immediately eliminates the automated bots that only hit port 22, and those represent the vast majority of SSH attack traffic. My auth logs went from hundreds of failed attempts per day to almost nothing after changing the port. Combined with key-only auth and Fail2Ban, it's worth doing.
+
+### What if I lose my SSH private key?
+
+If you lose the private key and have disabled password auth, you can't SSH in through normal means. Most VPS providers have a web console that lets you access the server directly — it bypasses SSH entirely. Log in through that, re-enable password auth temporarily, generate new keys, and lock it back down. Keep a backup of your private key somewhere secure like a password manager. This is the one case where losing a file has serious consequences.
+
+### How do I access MongoDB from my local machine without opening port 27017?
+
+Use SSH tunneling. This command creates a secure tunnel through your SSH connection so that your local `localhost:27017` forwards to MongoDB on the server:
+
+```bash
+ssh -L 27017:localhost:27017 abid@your-server-ip -p 2222
+```
+
+While that terminal is open, connect MongoDB Compass (or whatever client you use) to `localhost:27017`. You get full local access without ever exposing port 27017 to the internet. Close the terminal and the tunnel closes.
+
+### How do I know if my server has already been compromised?
+
+Check for successful logins you don't recognize:
+
+```bash
+sudo cat /var/log/auth.log | grep "Accepted"
+```
+
+This shows every successful SSH login with timestamps and source IPs. If you see logins at times you weren't working or from IPs you don't recognize, that's worth investigating. Also check running processes with `ps aux` for anything unfamiliar, and cron jobs with `crontab -l` and `sudo crontab -l` — attackers often use cron to maintain persistence.
