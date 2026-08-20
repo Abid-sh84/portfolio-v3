@@ -96,21 +96,21 @@ export default function Hero() {
           <div className="flex justify-center md:justify-start">
             <div className="relative">
               <div
-                className="relative h-24 w-24 md:h-28 md:w-28 rounded-full overflow-hidden border-2"
+                className="relative h-24 w-24 md:h-32 md:w-32 rounded-none overflow-hidden border-2 grayscale hover:grayscale-0 transition-all duration-300"
                 style={{ borderColor: "hsl(var(--green))" }}
               >
                 <Image
                   src={personalInfo.profileImage}
                   alt={`${personalInfo.name} - ${personalInfo.title}`}
                   fill
-                  sizes="(max-width: 768px) 96px, 112px"
+                  sizes="(max-width: 768px) 96px, 128px"
                   className="object-cover"
                   priority
                 />
               </div>
               {/* Online indicator */}
               <span
-                className="absolute bottom-1 right-1 h-3.5 w-3.5 rounded-full border-2 border-background"
+                className="absolute bottom-[-6px] right-[-6px] h-4 w-4 rounded-none border-2 border-background"
                 style={{ backgroundColor: "hsl(var(--green))" }}
                 aria-label="Available for work"
               />

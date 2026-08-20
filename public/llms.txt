@@ -7,7 +7,7 @@
 Abid Shaikh is a Full Stack Developer with strong expertise in the MERN stack and hands-on experience building and deploying production-ready web applications. He is passionate about integrating AI into web solutions and creating scalable, user-friendly products. Skilled in REST APIs, real-time communication (WebSockets, Socket.IO), and modern deployment platforms (Vercel, Render, Railway).
 
 - Location: Thane, India (IST, UTC+5:30)
-- Education: BSc Computer Science, Mumbai University — 9.15 / 10 GPA (Graduated 2026)
+- Education: BSc Computer Science, Mumbai University — 8.63 / 10 GPA (Graduated 2026)
 - Experience: Backend Developer Intern at Zidio Development (Mar–Apr 2025)
 - Status: Open to full-time opportunities and freelance projects
 - Email: muhammadabid9326@gmail.com

@@ -252,7 +252,7 @@ export default async function BlogPostPage({ params }) {
                   </div>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed mb-3">
-                  B.Sc. in Computer Science, Mumbai University (GPA 9.15). 2+ years building production-grade web applications with React, Node.js, and AI APIs. Creator of EduPrompt AI and QuickBite.
+                  B.Sc. in Computer Science, Mumbai University (GPA 8.63). 2+ years building production-grade web applications with React, Node.js, and AI APIs. Creator of EduPrompt AI and QuickBite.
                 </p>
                 <div className="flex items-center gap-3">
                   <a

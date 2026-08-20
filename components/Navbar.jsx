@@ -58,8 +58,8 @@ export default function Navbar() {
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
           scrolled
-            ? "bg-background/90 backdrop-blur-md border-b border-border/50 shadow-sm"
-            : "bg-background/0"
+            ? "bg-background border-b border-border shadow-[0_2px_0_0_hsl(var(--border))]"
+            : "bg-background border-b border-border"
         )}
       >
         <nav className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
@@ -75,7 +75,7 @@ export default function Navbar() {
                 });
               }
             }}
-            className="font-pixel text-[11px] text-foreground hover:text-green-500 transition-colors select-none"
+            className="font-pixel text-[11px] text-foreground hover:text-primary transition-colors select-none"
             aria-label="Abid Shaikh Home"
             style={{ fontFamily: "'Press Start 2P', monospace" }}
           >
@@ -96,7 +96,7 @@ export default function Navbar() {
                       className={cn(
                         "px-3 py-1.5 text-sm transition-colors rounded-md hover:bg-accent",
                         isBlogActive
-                          ? "text-green-500 font-medium"
+                          ? "text-primary font-medium"
                           : "text-muted-foreground hover:text-foreground"
                       )}
                     >
@@ -128,7 +128,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub Profile"
-              className="hidden md:flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+              className="hidden md:flex h-8 w-8 items-center justify-center border border-transparent hover:border-primary hover:text-primary transition-all hover:-translate-y-0.5 hover:shadow-[2px_2px_0px_0px_hsl(var(--primary))]"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -146,7 +146,7 @@ export default function Navbar() {
                 id="theme-toggle"
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
                 aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-                className="h-8 w-8 flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+                className="h-8 w-8 flex items-center justify-center border border-transparent hover:border-primary hover:text-primary transition-all hover:-translate-y-0.5 hover:shadow-[2px_2px_0px_0px_hsl(var(--primary))]"
               >
                 {theme === "dark" ? (
                   <Sun className="h-4 w-4" aria-hidden="true" />
@@ -159,7 +159,7 @@ export default function Navbar() {
             {/* Mobile Menu Toggle */}
             <button
               id="mobile-menu-toggle"
-              className="md:hidden h-8 w-8 flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+              className="md:hidden h-8 w-8 flex items-center justify-center border border-transparent hover:border-primary hover:text-primary transition-all hover:-translate-y-0.5 hover:shadow-[2px_2px_0px_0px_hsl(var(--primary))]"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}

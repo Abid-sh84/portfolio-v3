@@ -16,7 +16,7 @@ Outside of coding, I'm constantly learning — whether that's exploring new tech
 
 ### Quick Facts
 
-- Education: BSc Computer Science, Mumbai University — Graduated with 9.15 GPA
+- Education: BSc Computer Science, Mumbai University — Graduated with 8.63 GPA
 - Experience: Backend Developer Intern at Zidio Development
 - Focus: MERN stack, REST APIs, real-time communication, AI integration
 - Contact: muhammadabid9326@gmail.com
@@ -91,9 +91,9 @@ Gemini AI, Claude (Anthropic), Prompt Engineering, VS Code, Postman, Git, GitHub
 
 ### Bachelor of Science in Computer Science — Mumbai University
 - Duration: Jun 2023 – Apr 2026
-- GPA: 9.15 / 10
+- GPA: 8.63 / 10
 - Status: Graduated
-- Description: Completed BSc in Computer Science with a focus on software development, data structures, and algorithms. Graduated with a strong GPA of 9.15, consistently maintaining top academic performance while building real-world development projects.
+- Description: Completed BSc in Computer Science with a focus on software development, data structures, and algorithms. Graduated with a strong GPA of 8.63, consistently maintaining top academic performance while building real-world development projects.
 - Relevant Coursework: Object Oriented Programming, Data Structures & Algorithms, Databases, Discrete Mathematics, Operating Systems, Computer Networks
 
 ---

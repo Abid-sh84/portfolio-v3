@@ -90,7 +90,7 @@ export default function About() {
                 <span>
                   <strong className="text-foreground">Education:</strong> BSc Computer Science,
                   Mumbai University — Graduated with{" "}
-                  <strong className="text-foreground">9.15 GPA</strong>
+                  <strong className="text-foreground">8.63 GPA</strong>
                 </span>
               </li>
               <li className="flex items-start gap-2">
@@ -151,7 +151,7 @@ export default function About() {
               <div>📍 Thane, India</div>
               <div>🕐 IST (UTC+5:30)</div>
               <div>💼 Full Stack Dev</div>
-              <div>🎓 BSc CS (9.15 GPA)</div>
+              <div>🎓 BSc CS (8.63 GPA)</div>
             </div>
           </div>
         </div>

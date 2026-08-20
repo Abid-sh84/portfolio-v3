@@ -4,50 +4,50 @@
 /* ── shadcn CSS Variables ── */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    --background: 220 14% 96%;
+    --foreground: 240 10% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    --card-foreground: 240 10% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
+    --popover-foreground: 240 10% 10%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 90%;
+    --secondary-foreground: 240 10% 10%;
+    --muted: 240 5% 90%;
+    --muted-foreground: 240 5% 40%;
+    --accent: 221 83% 53%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 142 71% 45%;
-    --radius: 0.625rem;
-    --green: 142 71% 45%;
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 221 83% 53%;
+    --radius: 0rem;
+    --green: 221 83% 53%;
   }
 
   .dark {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 96%;
-    --card: 0 0% 7%;
-    --card-foreground: 0 0% 96%;
-    --popover: 0 0% 7%;
-    --popover-foreground: 0 0% 96%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;
+    --card: 240 5% 7%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 5% 7%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 10 80% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 15%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
+    --muted: 240 5% 15%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 10 80% 55%;
     --accent-foreground: 0 0% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 142 71% 45%;
-    --green: 142 71% 45%;
+    --border: 240 5% 26%;
+    --input: 240 5% 26%;
+    --ring: 10 80% 55%;
+    --green: 10 80% 55%;
   }
 }
 
@@ -73,6 +73,9 @@
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
   --color-green: hsl(var(--green));
+  --color-green-400: hsl(var(--green));
+  --color-green-500: hsl(var(--green));
+  --color-green-600: hsl(var(--green));
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   --font-pixel: 'Press Start 2P', monospace;
@@ -166,11 +169,11 @@
   display: inline-flex;
   align-items: center;
   padding: 3px 10px;
-  border-radius: 20px;
+  border-radius: 0px;
   font-size: 12px;
   font-family: 'JetBrains Mono', monospace;
   font-weight: 500;
-  background-color: hsl(var(--muted));
+  background-color: hsl(var(--background));
   color: hsl(var(--foreground));
   border: 1px solid hsl(var(--border));
   transition: all 0.2s;
@@ -179,7 +182,9 @@
 .skill-tag:hover {
   border-color: hsl(var(--green));
   color: hsl(var(--green));
-  background-color: hsl(var(--green) / 0.08);
+  background-color: hsl(var(--green) / 0.1);
+  box-shadow: 2px 2px 0px 0px hsl(var(--green));
+  transform: translate(-1px, -1px);
 }
 
 /* ── Tech tag (project) ── */
@@ -187,12 +192,12 @@
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
-  border-radius: 4px;
+  border-radius: 0px;
   font-size: 11px;
   font-family: 'JetBrains Mono', monospace;
-  background-color: hsl(var(--green) / 0.1);
-  color: hsl(var(--green));
-  border: 1px solid hsl(var(--green) / 0.25);
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--border));
 }
 
 /* ── Blog prose base ── */
