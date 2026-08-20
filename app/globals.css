@@ -10,44 +10,46 @@
     --card-foreground: 240 10% 10%;
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 10%;
-    --primary: 221 83% 53%;
+    --primary: 265 80% 55%;
     --primary-foreground: 0 0% 100%;
     --secondary: 240 5% 90%;
     --secondary-foreground: 240 10% 10%;
     --muted: 240 5% 90%;
     --muted-foreground: 240 5% 40%;
-    --accent: 221 83% 53%;
+    --accent: 265 80% 55%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 0%;
     --input: 0 0% 0%;
-    --ring: 221 83% 53%;
+    --ring: 265 80% 55%;
     --radius: 0rem;
-    --green: 221 83% 53%;
+    --green: 265 80% 55%;
+    --gradient-end: 300 80% 60%;
   }
 
   .dark {
-    --background: 240 10% 4%;
+    --background: 240 6% 10%;
     --foreground: 0 0% 98%;
-    --card: 240 5% 7%;
+    --card: 240 6% 14%;
     --card-foreground: 0 0% 98%;
-    --popover: 240 5% 7%;
+    --popover: 240 6% 14%;
     --popover-foreground: 0 0% 98%;
-    --primary: 10 80% 55%;
+    --primary: 27 96% 61%;
     --primary-foreground: 0 0% 100%;
     --secondary: 240 5% 15%;
     --secondary-foreground: 0 0% 98%;
     --muted: 240 5% 15%;
     --muted-foreground: 240 5% 65%;
-    --accent: 10 80% 55%;
+    --accent: 27 96% 61%;
     --accent-foreground: 0 0% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     --border: 240 5% 26%;
     --input: 240 5% 26%;
-    --ring: 10 80% 55%;
-    --green: 10 80% 55%;
+    --ring: 27 96% 61%;
+    --green: 27 96% 61%;
+    --gradient-end: 40 96% 60%;
   }
 }
 
@@ -119,13 +121,16 @@
   width: 6px;
   height: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
   background: hsl(var(--border));
   border-radius: 3px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground) / 0.5);
 }
@@ -141,6 +146,7 @@
     opacity: 0;
     transform: translateY(24px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -153,7 +159,7 @@
 
 /* ── Gradient text ── */
 .gradient-text {
-  background: linear-gradient(135deg, hsl(var(--green)), hsl(160 70% 50%));
+  background: linear-gradient(135deg, hsl(var(--green)), hsl(var(--gradient-end)));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -228,6 +234,7 @@
   margin-left: 0.25rem;
   transition: opacity 0.15s;
 }
+
 h2:hover .heading-anchor,
 h3:hover .heading-anchor {
   opacity: 0.5;
@@ -241,8 +248,13 @@ pre code.hljs {
 
 /* ── TOC active state animation ── */
 @keyframes tocPulse {
-  from { opacity: 0.6; }
-  to   { opacity: 1; }
+  from {
+    opacity: 0.6;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 /* ── Blog card hover glow ── */
