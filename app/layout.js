@@ -27,6 +27,11 @@ export const metadata = {
   alternates: {
     canonical: SITE_URL,
   },
+  icons: {
+    icon: "/abid-img.png",
+    shortcut: "/abid-img.png",
+    apple: "/abid-img.png",
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
