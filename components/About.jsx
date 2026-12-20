@@ -74,8 +74,8 @@ export default function About() {
             <p>
               Outside of coding, I&apos;m constantly learning — whether that&apos;s exploring new
               technologies, contributing to open-source, or improving my problem-solving skills.
-              I&apos;m currently{" "}
-              <strong className="text-foreground">open to full-time opportunities</strong> where I
+              Since September 2026, I&apos;ve been working as a{" "}
+              <strong className="text-foreground">Full Stack Developer at Dev Group Companies</strong>, where I
               can contribute, grow, and build impactful software.
             </p>
 
@@ -96,7 +96,7 @@ export default function About() {
               <li className="flex items-start gap-2">
                 <span style={{ color: "hsl(var(--green))" }} aria-hidden="true">▸</span>
                 <span>
-                  <strong className="text-foreground">Experience:</strong> Backend Developer
+                  <strong className="text-foreground">Experience:</strong> Full Stack Developer at Dev Group Companies (since Sep 2026), previously Backend Developer
                   Intern at Zidio Development
                 </span>
               </li>
@@ -140,10 +140,10 @@ export default function About() {
                   style={{ backgroundColor: "hsl(var(--green))" }}
                   aria-hidden="true"
                 />
-                <span className="text-xs font-mono text-muted-foreground">Available</span>
+                <span className="text-xs font-mono text-muted-foreground">Currently working</span>
               </div>
               <p className="text-xs text-muted-foreground">
-                Open to full-time roles & freelance projects
+                Full Stack Developer at Dev Group Companies since Sep 2026
               </p>
             </div>
             <hr style={{ borderColor: "hsl(var(--border))" }} />

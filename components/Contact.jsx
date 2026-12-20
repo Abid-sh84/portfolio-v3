@@ -35,7 +35,7 @@ export default function Contact() {
           {/* Left: text */}
           <div className="space-y-4">
             <p className="text-muted-foreground text-sm leading-relaxed">
-              I&apos;m currently open to full-time opportunities and interesting freelance projects.
+              I&apos;m currently working as a Full Stack Developer at Dev Group Companies.
               Whether you have a question, want to collaborate, or just want to say hi — my inbox
               is always open!
             </p>

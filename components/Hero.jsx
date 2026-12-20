@@ -112,7 +112,7 @@ export default function Hero() {
               <span
                 className="absolute bottom-[-6px] right-[-6px] h-4 w-4 rounded-none border-2 border-background"
                 style={{ backgroundColor: "hsl(var(--green))" }}
-                aria-label="Available for work"
+                aria-label="Currently working at Dev Group Companies"
               />
             </div>
           </div>
@@ -188,7 +188,7 @@ export default function Hero() {
                   className="text-sm font-mono"
                   style={{ color: "hsl(var(--green))" }}
                 >
-                  Open to opportunities
+                  Full Stack Dev @ Dev Group Companies
                 </span>
               </div>
             </div>
