@@ -51,7 +51,7 @@ The CSS class names are older than the component names, so use this table to mat
 | `/` | `page.js` | home |
 | `/works` | `works/page.js` | all projects |
 | `/work/[slug]` | `work/[slug]/page.js` | one project; slug is the project `id` |
-| `/about` | `about/page.js` | |
+| `/about` | `about/page.js` | Intro, stats, experience timeline, education, toolkit, beliefs, blog. Animated parts in `components/pages/AboutParts.jsx`; data from `lib/profile.js` |
 | `/pricing` | `pricing/page.js` | |
 | `/contact` | `contact/page.js` | |
 | `/start-a-project` | `start-a-project/page.js` | |

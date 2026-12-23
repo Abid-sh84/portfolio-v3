@@ -1,89 +1,105 @@
 import Image from "next/image";
 import Shell from "@/components/layout/Shell";
 import Reveal from "@/components/shared/Reveal";
+import Toolkit from "@/components/home/Toolkit";
 import BlogSection from "@/components/home/BlogSection";
-import { PostCard } from "@/components/shared/parts";
+import { Score, Timeline } from "@/components/pages/AboutParts";
 import { getAllBlogs } from "@/lib/blog";
-import { education, experience, skills } from "@/lib/profile";
+import { education, experience, personalInfo, projects, socialLinks } from "@/lib/profile";
 import { pageMeta, principles } from "@/lib/pages";
+import { contact, hero } from "@/lib/site";
 
 export const metadata = pageMeta("/about", "About", "Abid Shaikh, full stack developer based in Thane, India.");
 
 export default function About() {
   const school = education[0];
+  const job = experience[0];
+  const [cgpa, outOf] = school.cgpa.split("/").map(Number);
+
+  const stats = [
+    [cgpa, `CGPA in ${school.degree.replace("Bachelor of Science", "BSc")}`, "ink"],
+    [projects.length, "Products built and online", "orange"],
+    [getAllBlogs().length, "Technical articles published", "red"],
+    [experience.length, "Developer roles, internship included", "indigo"],
+  ];
 
   return (
     <Shell>
-      <header className="about-hero" data-tone="dark">
-        <Image src="/abid_img.jpg" alt="Abid Shaikh" fill priority sizes="100vw" />
-        <h1>One developer. One conversation.</h1>
-        <p>No account layers, no handoffs. The person you talk to writes the code.</p>
+      <header className="ab-hero">
+        <div>
+          <p className="label">About me · {personalInfo.name}</p>
+          <h1>
+            One developer. <span>One conversation.</span>
+          </h1>
+          <p className="ab-intro">{personalInfo.intro} No account layers, no handoffs: the person you talk to writes the code.</p>
+          <ul className="ab-chips">
+            <li>{contact.city}</li>
+            <li>{job.title} at {job.company}</li>
+            <li>{school.institution} graduate</li>
+          </ul>
+          <p className="ab-links">
+            <a href={contact.call} className="btn">Book a call</a>
+            <a href={socialLinks.github} target="_blank" rel="noreferrer">GitHub</a>
+            <a href={socialLinks.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          </p>
+        </div>
+        <div className="ab-photo">
+          <Image src={hero.portrait} alt={personalInfo.name} fill priority sizes="(max-width: 900px) 100vw, 520px" />
+          <b className="one">MERN</b>
+          <b className="two">Real-time</b>
+          <b className="three">AI</b>
+        </div>
       </header>
 
-      <section className="numbers">
-        {[
-          [school.cgpa.split(" ")[0], `CGPA, ${school.degree}`, "ink"],
-          ["2", "Products built and online", "orange"],
-          [String(getAllBlogs().length), "Technical articles published", "red"],
-          ["2026", `Full Stack Developer at ${experience[0].company}`, "ink"],
-        ].map(([big, text, tone], i) => (
-          <Reveal key={text} delay={(i % 2) * 0.1} className={`number ${tone}`}>
-            <p>{text}</p>
+      <section className="ab-stats">
+        {stats.map(([big, text, tone], i) => (
+          <Reveal key={text} delay={i * 0.08} className={`ab-stat ${tone}`}>
             <strong>{big}</strong>
+            <p>{text}</p>
           </Reveal>
         ))}
       </section>
 
-      <section className="statement">
-        <h2>Experience</h2>
-        <ul className="rows">
-          {experience.map((job) => (
-            <li key={job.id}>
-              <span>{job.duration}</span>
-              <div>
-                <h3>{job.title} · {job.company}</h3>
-                <p>{job.description}</p>
-              </div>
-            </li>
-          ))}
-          <li>
-            <span>{school.duration}</span>
-            <div>
-              <h3>{school.degree}</h3>
-              <p>{school.institution}</p>
-            </div>
-          </li>
-        </ul>
+      <section className="ab-xp">
+        <h2>
+          Experience <span>where I have worked</span>
+        </h2>
+        <Timeline jobs={experience} />
       </section>
 
-      <section className="river" data-tone="dark">
-        <p className="label">Tools I work with</p>
-        {Object.values(skills).flat().slice(0, 12).map((s) => (
-          <Reveal key={s.name} className="river-item">{s.name}</Reveal>
-        ))}
+      <section className="ab-edu">
+        <Reveal className="ab-degree">
+          <div>
+            <p className="label">Education · {school.status}</p>
+            <h2>{school.degree}</h2>
+            <p className="ab-school">{school.institution} · {school.duration}</p>
+            <p>{school.description}</p>
+            <ul className="ab-chips">
+              {school.coursework.map((course) => <li key={course}>{course}</li>)}
+            </ul>
+          </div>
+          <Score value={cgpa} max={outOf} />
+        </Reveal>
+      </section>
+
+      <Toolkit />
+
+      <section className="ab-beliefs">
+        <h2>
+          How I work <span>what I believe</span>
+        </h2>
+        <div>
+          {principles.map(([title, text], i) => (
+            <Reveal key={title} delay={(i % 3) * 0.08} className="ab-belief">
+              <span>0{i + 1}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
       <BlogSection />
-
-      <section className="manifesto">
-        <p className="label">What I believe</p>
-        {principles.map(([title, text], i) => (
-          <Reveal key={title} className="principle">
-            <span>{["I", "II", "III", "IV", "V"][i]}.</span>
-            <div>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </div>
-          </Reveal>
-        ))}
-      </section>
-
-      <section className="shipped">
-        <h2>Writing</h2>
-        <div className="posts">
-          {getAllBlogs().slice(0, 3).map((blog) => <PostCard key={blog.slug} blog={blog} />)}
-        </div>
-      </section>
     </Shell>
   );
 }
