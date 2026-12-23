@@ -51,13 +51,17 @@ npm start
 
 ```
 portfolio-v3/
-├── app/              # Next.js app directory
-├── components/       # Reusable components
-├── content/          # Portfolio content (projects, blog)
-├── lib/              # Utility functions
-├── public/           # Static assets
-└── package.json      # Dependencies
+├── app/          # Routes
+├── components/   # layout, home, pages, shared and blog UI
+├── content/      # Blog posts (MDX)
+├── hooks/        # React hooks
+├── lib/          # Site content and helpers
+├── styles/       # CSS
+├── public/       # Static assets
+└── docs/         # Documentation
 ```
+
+See [docs/architecture.md](docs/architecture.md) for how it fits together and where to change things.
 
 ## Available Scripts
 

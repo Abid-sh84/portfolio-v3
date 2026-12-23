@@ -17,6 +17,7 @@
  */
 
 import { getAllBlogs } from "@/lib/blog";
+import { cases, industries, services } from "@/lib/pages";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.abids.tech";
 
@@ -53,6 +54,14 @@ export default function sitemap() {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+
+    // ── Inner pages ──────────────────────────────────────────────────────
+    ...[
+      "/works", "/about", "/pricing", "/contact", "/start-a-project", "/join-us",
+      ...cases.map((c) => `/work/${c.slug}`),
+      ...Object.keys(services).map((s) => `/services/${s}`),
+      ...Object.keys(industries).map((s) => `/industries/${s}`),
+    ].map((path) => ({ url: `${SITE_URL}${path}`, changeFrequency: "monthly", priority: 0.7 })),
 
     // ── All blog posts — auto-generated from /content/blogs/*.mdx ─────────
     ...blogUrls,

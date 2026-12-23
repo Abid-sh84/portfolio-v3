@@ -1,17 +1,21 @@
-import { Inter, JetBrains_Mono } from "next/font/google";
-import { ThemeProvider } from "@/components/theme-provider";
+import { Geist, Geist_Mono, Press_Start_2P } from "next/font/google";
+import { ThemeProvider } from "@/components/shared/ThemeProvider";
 import "./globals.css";
 
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
+  variable: "--font-geist",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
+  variable: "--font-geist-mono",
+});
+
+const pixel = Press_Start_2P({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-pixel-face",
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.abids.tech";
@@ -67,16 +71,11 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${geist.variable} ${geistMono.variable} ${pixel.variable}`}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
-          rel="stylesheet"
-        />
         <meta name="google-site-verification" content="CyYTp5fhSZXsYxieb5SH-4WDADdzZtSmdF8A8-Hj05k" />
         {/* llms.txt — LLM-readable site summary for AI agents and crawlers */}
         <link rel="help" type="text/plain" href="/llms.txt" />
@@ -126,7 +125,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-screen antialiased">
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          forcedTheme="light"
           enableSystem={false}
           disableTransitionOnChange
         >

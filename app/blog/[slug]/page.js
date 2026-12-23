@@ -17,6 +17,7 @@ import {
   getRelatedBlogs,
   getAdjacentBlogs,
   extractTOC,
+  formatDate,
 } from "@/lib/blog";
 import {
   generateBlogMetadata,
@@ -24,9 +25,11 @@ import {
   generateBreadcrumbSchema,
   generateFAQSchema,
 } from "@/lib/seo";
-import BlogHeader from "@/components/blog/BlogHeader";
+import Image from "next/image";
+import Link from "next/link";
+import { PostCard } from "@/components/shared/parts";
+import { contact } from "@/lib/site";
 import TableOfContents from "@/components/blog/TableOfContents";
-import RelatedPosts from "@/components/blog/RelatedPosts";
 import BlogNavigation from "@/components/blog/BlogNavigation";
 
 // MDX options with rehype/remark plugins configured in next.config.mjs
@@ -202,17 +205,32 @@ export default async function BlogPostPage({ params }) {
         href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
       />
 
-      <main className="min-h-screen bg-background pt-20 pb-20">
-        <div className="max-w-5xl mx-auto px-6">
-          {/* Blog post header */}
-          <BlogHeader
-            frontmatter={frontmatter}
-            readingTime={readingTime}
-            slug={slug}
-          />
+      <header className="post-hero">
+        <div>
+          <nav aria-label="Breadcrumb">
+            <Link href="/">Home</Link> › <Link href="/blog">Blog</Link>
+          </nav>
+          <p className="chips"><span>{frontmatter.category}</span></p>
+          <h1>{frontmatter.title}</h1>
+          <p>{frontmatter.author} · {formatDate(frontmatter.date)}{frontmatter.lastModified && ` · Updated ${formatDate(frontmatter.lastModified)}`} · {readingTime}</p>
+          <a href={contact.call} className="btn">Book a call</a>
+        </div>
+        {frontmatter.coverImage && (
+          <div className="post-cover">
+            <Image src={frontmatter.coverImage} alt={frontmatter.title} fill priority sizes="(max-width: 900px) 100vw, 500px" />
+          </div>
+        )}
+      </header>
 
-          {/* Two-column layout: content + TOC sidebar */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_260px] gap-10 items-start">
+      <div className="post-layout">
+            <aside aria-label="Article navigation">
+              <TableOfContents toc={toc} />
+              <div className="promo">
+                <strong>The developer for your next project</strong>
+                <a href={contact.call}>Book a free call</a>
+              </div>
+            </aside>
+
             {/* MDX Content */}
             <article aria-label="Blog post content">
               <MDXRemote
@@ -233,53 +251,30 @@ export default async function BlogPostPage({ params }) {
               />
 
               {/* Bottom navigation */}
+              <div className="author">
+                <strong>{frontmatter.author}</strong>
+                <span>Full Stack Developer · MERN Stack · AI Integration</span>
+                <p>
+                  B.Sc. in Computer Science, Mumbai University (GPA 8.63). 2+ years building production-grade web
+                  applications with React, Node.js, and AI APIs. Creator of EduPrompt AI and QuickBite.
+                </p>
+                <a href="https://github.com/Abid-sh84" target="_blank" rel="noopener noreferrer">GitHub →</a>
+                <a href="https://www.linkedin.com/in/shkabid40/" target="_blank" rel="noopener noreferrer">LinkedIn →</a>
+              </div>
+
               <BlogNavigation prev={prev} next={next} />
             </article>
 
-            {/* Table of Contents sidebar */}
-            <aside aria-label="Article navigation">
-              <TableOfContents toc={toc} />
+      </div>
 
-              {/* Author card — E-E-A-T signals for Google quality evaluation */}
-              <div className="mt-6 rounded-xl border border-border bg-card p-5 text-sm">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="h-10 w-10 rounded-full bg-green-500/10 border border-green-500/20 flex items-center justify-center text-green-500 font-bold text-sm font-mono">
-                    AS
-                  </div>
-                  <div>
-                    <p className="font-semibold text-foreground">{frontmatter.author}</p>
-                    <p className="text-xs text-muted-foreground">Full Stack Developer · MERN Stack · AI Integration</p>
-                  </div>
-                </div>
-                <p className="text-xs text-muted-foreground leading-relaxed mb-3">
-                  B.Sc. in Computer Science, Mumbai University (GPA 8.63). 2+ years building production-grade web applications with React, Node.js, and AI APIs. Creator of EduPrompt AI and QuickBite.
-                </p>
-                <div className="flex items-center gap-3">
-                  <a
-                    href="https://github.com/Abid-sh84"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs text-green-500 hover:text-green-400 transition-colors"
-                  >
-                    GitHub →
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/shkabid40/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-green-500 transition-colors"
-                  >
-                    LinkedIn →
-                  </a>
-                </div>
-              </div>
-            </aside>
-          </div>
-
-          {/* Related Posts */}
-          <RelatedPosts posts={relatedPosts} />
+      <section className="shipped">
+        <h2>Similar articles</h2>
+        <div className="posts">
+          {relatedPosts.map((post) => (
+            <PostCard key={post.slug} blog={post} />
+          ))}
         </div>
-      </main>
+      </section>
     </>
   );
 }

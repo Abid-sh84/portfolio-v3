@@ -1,55 +1,54 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap');
 @import "tailwindcss";
 
-/* ── shadcn CSS Variables ── */
+/* dark: follows the theme toggle, not the OS setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Design tokens ── */
 @layer base {
   :root {
-    --background: 220 14% 96%;
-    --foreground: 240 10% 10%;
+    --background: 0 0% 98%;
+    --foreground: 240 6% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 10%;
+    --card-foreground: 240 6% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 10%;
-    --primary: 265 80% 55%;
+    --popover-foreground: 240 6% 10%;
+    --primary: 17 88% 40%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 240 5% 90%;
-    --secondary-foreground: 240 10% 10%;
-    --muted: 240 5% 90%;
-    --muted-foreground: 240 5% 40%;
-    --accent: 265 80% 55%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 84.2% 60.2%;
+    --secondary: 240 5% 94%;
+    --secondary-foreground: 240 6% 10%;
+    --muted: 240 5% 94%;
+    --muted-foreground: 240 4% 40%;
+    --accent: 240 5% 93%;
+    --accent-foreground: 240 6% 10%;
+    --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 0%;
-    --input: 0 0% 0%;
-    --ring: 265 80% 55%;
-    --radius: 0rem;
-    --green: 265 80% 55%;
-    --gradient-end: 300 80% 60%;
+    --border: 240 6% 89%;
+    --input: 240 6% 89%;
+    --ring: 17 88% 40%;
+    --green: 17 88% 40%; /* brand accent; old name, still used by the blog */
   }
 
   .dark {
-    --background: 240 6% 10%;
-    --foreground: 0 0% 98%;
-    --card: 240 6% 14%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 6% 14%;
-    --popover-foreground: 0 0% 98%;
+    --background: 240 5% 4%;
+    --foreground: 240 5% 93%;
+    --card: 240 6% 7%;
+    --card-foreground: 240 5% 93%;
+    --popover: 240 6% 7%;
+    --popover-foreground: 240 5% 93%;
     --primary: 27 96% 61%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 240 5% 15%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 5% 15%;
-    --muted-foreground: 240 5% 65%;
-    --accent: 27 96% 61%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
+    --primary-foreground: 240 5% 4%;
+    --secondary: 240 5% 11%;
+    --secondary-foreground: 240 5% 93%;
+    --muted: 240 5% 11%;
+    --muted-foreground: 240 4% 60%;
+    --accent: 240 5% 11%;
+    --accent-foreground: 240 5% 93%;
+    --destructive: 0 62.8% 45%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5% 26%;
-    --input: 240 5% 26%;
+    --border: 240 5% 15%;
+    --input: 240 5% 15%;
     --ring: 27 96% 61%;
     --green: 27 96% 61%;
-    --gradient-end: 40 96% 60%;
   }
 }
 
@@ -78,10 +77,9 @@
   --color-green-400: hsl(var(--green));
   --color-green-500: hsl(var(--green));
   --color-green-600: hsl(var(--green));
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-  --font-pixel: 'Press Start 2P', monospace;
-  --radius: var(--radius);
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-pixel: var(--font-pixel-face), monospace;
 }
 
 /* ── Base reset ── */
@@ -135,74 +133,39 @@
   background: hsl(var(--muted-foreground) / 0.5);
 }
 
-/* ── Pixel font utility ── */
+/* ── Pixel logo ── */
 .font-pixel {
-  font-family: 'Press Start 2P', monospace;
+  font-family: var(--font-pixel-face), monospace;
 }
 
-/* ── Section fade-in animation ── */
+/* ── One soft entrance for the hero ── */
 @keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.6s ease forwards;
+  animation: fadeInUp 0.4s ease both;
 }
 
-/* ── Gradient text ── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-fade-in-up { animation: none; }
+}
+
 .gradient-text {
-  background: linear-gradient(135deg, hsl(var(--green)), hsl(var(--gradient-end)));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ── Green glow ── */
-.green-glow {
-  box-shadow: 0 0 20px hsl(var(--green) / 0.15);
-}
-
-/* ── Skill tag ── */
-.skill-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 10px;
-  border-radius: 0px;
-  font-size: 12px;
-  font-family: 'JetBrains Mono', monospace;
-  font-weight: 500;
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
-  border: 1px solid hsl(var(--border));
-  transition: all 0.2s;
-}
-
-.skill-tag:hover {
-  border-color: hsl(var(--green));
   color: hsl(var(--green));
-  background-color: hsl(var(--green) / 0.1);
-  box-shadow: 2px 2px 0px 0px hsl(var(--green));
-  transform: translate(-1px, -1px);
 }
 
-/* ── Tech tag (project) ── */
+/* ── Tech tag (blog) ── */
 .tech-tag {
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
-  border-radius: 0px;
+  border-radius: 6px;
   font-size: 11px;
-  font-family: 'JetBrains Mono', monospace;
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
+  font-family: var(--font-mono);
+  color: hsl(var(--muted-foreground));
   border: 1px solid hsl(var(--border));
 }
 

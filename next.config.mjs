@@ -9,6 +9,9 @@ const nextConfig = {
     ],
   },
 
+
+  
+
   // Enforce www as the canonical domain.
   // Redirects non-www → www so all canonical URLs, sitemap entries,
   // and OG tags consistently point to the same host Google has indexed.
@@ -28,5 +31,7 @@ const nextConfig = {
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || "https://www.abids.tech",
   },
 };
+
+
 
 export default nextConfig;
