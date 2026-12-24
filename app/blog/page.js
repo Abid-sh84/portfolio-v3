@@ -28,7 +28,7 @@ import { PostCard } from "@/components/shared/parts";
 const listMetadata = {
   title: "Blog — Abid Shaikh | Full Stack Developer",
   description:
-    "Technical articles on Full Stack Development, Next.js, MERN stack, SEO strategy, and AI integration by Abid Shaikh.",
+    "Technical articles on Full Stack Development, Next.js, deployment, SEO strategy, and AI integration by Abid Shaikh.",
   // keywords intentionally omitted — Google ignores this tag
   alternates: {
     canonical: `${SITE_URL}/blog`,
@@ -49,7 +49,7 @@ const listMetadata = {
     url: `${SITE_URL}/blog`,
     title: "Blog — Abid Shaikh",
     description:
-      "Technical articles on Full Stack Development, Next.js, MERN stack, SEO, and AI by Abid Shaikh.",
+      "Technical articles on Full Stack Development, Next.js, deployment, SEO, and AI by Abid Shaikh.",
     siteName: "Abid Shaikh",
     images: [
       {

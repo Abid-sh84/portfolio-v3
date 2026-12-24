@@ -1,10 +1,10 @@
 # Abid Shaikh — Full Stack Developer
 
-> Personal portfolio and technical blog of Abid Shaikh, a Full Stack Developer based in Thane, India, specializing in the MERN stack (MongoDB, Express.js, React.js, Node.js), AI integration, and production-ready web applications.
+> Personal portfolio and technical blog of Abid Shaikh, a Full Stack Developer based in Thane, India, working across frontend, backend, databases, AI integration, and production-ready web applications.
 
 ## About
 
-Abid Shaikh is a Full Stack Developer with strong expertise in the MERN stack and hands-on experience building and deploying production-ready web applications. He is passionate about integrating AI into web solutions and creating scalable, user-friendly products. Skilled in REST APIs, real-time communication (WebSockets, Socket.IO), and modern deployment platforms (Vercel, Render, Railway).
+Abid Shaikh is a Full Stack Developer with hands-on experience across frontend, backend and databases, building and deploying production-ready web applications. He is passionate about integrating AI into web solutions and creating scalable, user-friendly products. Skilled in REST APIs, real-time communication (WebSockets, Socket.IO), and modern deployment platforms (Vercel, Render, Railway).
 
 - Location: Thane, India (IST, UTC+5:30)
 - Education: BSc Computer Science, Mumbai University — 8.63 / 10 GPA (Graduated 2026)

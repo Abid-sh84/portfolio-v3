@@ -1,6 +1,6 @@
 # Abid Shaikh — Full Stack Developer (Full Content)
 
-> Personal portfolio and technical blog of Abid Shaikh, a Full Stack Developer based in Thane, India, specializing in the MERN stack (MongoDB, Express.js, React.js, Node.js), AI integration, and production-ready web applications. This is the comprehensive version with full content from all sections of the portfolio.
+> Personal portfolio and technical blog of Abid Shaikh, a Full Stack Developer based in Thane, India, working across frontend, backend, databases, AI integration, and production-ready web applications. This is the comprehensive version with full content from all sections of the portfolio.
 
 ---
 
@@ -8,7 +8,7 @@
 
 I'm Abid Shaikh, a Full Stack Developer based in Thane, India, with a strong passion for building production-ready web applications that solve real problems.
 
-My primary stack is the MERN stack (MongoDB, Express.js, React.js, Node.js), and I'm experienced in integrating AI capabilities into web applications using tools like Gemini AI and Claude (Anthropic). I recently migrated my portfolio to Next.js for better performance and SEO.
+I work across the whole stack with tools like React, Next.js, Node.js and MongoDB, and I'm experienced in integrating AI capabilities into web applications using tools like Gemini AI and Claude (Anthropic). I recently migrated my portfolio to Next.js for better performance and SEO.
 
 I've built and deployed full-stack products including QuickBite (a food ordering platform with real-time order tracking) and EduPrompt AI (an AI-powered study platform with live viva exams).
 
@@ -18,7 +18,7 @@ Outside of coding, I'm constantly learning — whether that's exploring new tech
 
 - Education: BSc Computer Science, Mumbai University — Graduated with 8.63 GPA
 - Experience: Full Stack Developer at Dev Group Companies (Sep 2026 – Present); Backend Developer Intern at Zidio Development
-- Focus: MERN stack, REST APIs, real-time communication, AI integration
+- Focus: Full stack web apps, REST APIs, real-time communication, AI integration
 - Contact: muhammadabid9326@gmail.com
 - Location: Thane, India (IST, UTC+5:30)
 - Status: Available — Open to full-time roles & freelance projects

@@ -17,7 +17,7 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Abid Shaikh — Full Stack Developer",
   description:
-    "Full Stack Developer specializing in MERN stack, AI integration, and production-ready web applications. Building scalable, user-friendly products.",
+    "Full stack developer in Thane, India, building fast, reliable web products with real-time and AI features, from idea to deployment.",
   // keywords intentionally omitted — Google ignores this tag; it's legacy bloat
   authors: [{ name: "Abid Shaikh", url: "https://github.com/Abid-sh84" }],
   creator: "Abid Shaikh",
@@ -31,13 +31,13 @@ export const metadata = {
     locale: "en_IN",
     title: "Abid Shaikh — Full Stack Developer",
     description:
-      "Full Stack Developer specializing in MERN stack, AI integration, and production-ready web applications.",
+      "Full stack developer in Thane, India, building fast, reliable web products with real-time and AI features, from idea to deployment.",
     siteName: "Abid Shaikh Portfolio",
   },
   twitter: {
     card: "summary_large_image",
     title: "Abid Shaikh — Full Stack Developer",
-    description: "Full Stack Developer | MERN Stack | AI Integration",
+    description: "Full Stack Developer | Web Apps | AI Integration",
     creator: "@shkabid40",
   },
   robots: {

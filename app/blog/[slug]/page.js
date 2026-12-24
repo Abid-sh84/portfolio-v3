@@ -253,7 +253,7 @@ export default async function BlogPostPage({ params }) {
               {/* Bottom navigation */}
               <div className="author">
                 <strong>{frontmatter.author}</strong>
-                <span>Full Stack Developer · MERN Stack · AI Integration</span>
+                <span>Full Stack Developer · Web Apps · AI Integration</span>
                 <p>
                   B.Sc. in Computer Science, Mumbai University (GPA 8.63). 2+ years building production-grade web
                   applications with React, Node.js, and AI APIs. Creator of EduPrompt AI and QuickBite.

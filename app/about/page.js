@@ -11,7 +11,7 @@ import { education, experience, personalInfo, projects, socialLinks } from "@/li
 import { pageMeta, principles } from "@/lib/pages";
 import { contact, hero } from "@/lib/site";
 
-export const metadata = pageMeta("/about", "About", "About Abid Shaikh, a full stack developer in Thane, India: experience, education, toolkit and how I build MERN and AI-powered web products.");
+export const metadata = pageMeta("/about", "About", "About Abid Shaikh, a full stack developer in Thane, India: experience, education, toolkit and how I build web and AI-powered products.");
 
 export default function About() {
   const school = education[0];
@@ -52,7 +52,7 @@ export default function About() {
         </div>
         <div className="ab-photo">
           <Image src={hero.portrait} alt={personalInfo.name} fill priority sizes="(max-width: 900px) 100vw, 520px" />
-          <b className="one">MERN</b>
+          <b className="one">FULL STACK</b>
           <b className="two">Real-time</b>
           <b className="three">AI</b>
         </div>
