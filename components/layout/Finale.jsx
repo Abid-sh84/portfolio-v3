@@ -23,11 +23,11 @@ export default function Finale() {
     <footer ref={ref} id="contact" className="finale" data-tone={dark ? "dark" : undefined}>
       <motion.div className="cta" style={{ opacity }}>
         <h2>
-          <span>Make every</span>
+          <span>Good ideas</span>
           <br />
-          pixel pay for
+          deserve great
           <br />
-          itself!
+          engineering
         </h2>
         <motion.svg className="keys" viewBox="0 0 120 180" style={{ rotate: swing, y: lift }} aria-hidden="true">
           <circle cx="60" cy="30" r="24" fill="none" stroke="#d9d6cf" strokeWidth="5" />

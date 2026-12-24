@@ -90,8 +90,8 @@ a.tile-card:hover img { transform: scale(1.06); }
 
 /* about */
 .ab-hero, .ab-stats, .ab-xp, .ab-edu, .ab-beliefs { max-width: 1140px; margin: 0 auto; padding-inline: 24px; }
-.ab-hero { min-height: 100svh; display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; padding-block: 12vh 8vh; }
-.studio .ab-hero h1 { font-size: clamp(38px, 4.6vw, 72px); line-height: .95; }
+.ab-hero { min-height: 100svh; display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; padding-block: 12vh max(8vh, 96px); }
+.studio .ab-hero h1 { font-size: clamp(36px, 4.4vw, 64px); line-height: .95; }
 .ab-hero h1 span { display: block; color: var(--taupe); }
 .ab-intro { max-width: 500px; margin: 28px 0 22px; font-size: 19px; line-height: 1.35; }
 .ab-chips { display: flex; flex-wrap: wrap; gap: 8px; }

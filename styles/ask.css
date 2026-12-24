@@ -8,7 +8,7 @@
 .ask-row textarea { flex: 1; min-width: 0; height: 34px; resize: none; border: 0; outline: 0; background: transparent; color: inherit; font: 500 15px/20px var(--font-text), sans-serif; padding: 7px 4px; overflow: hidden; transition: height .35s cubic-bezier(.22,1,.36,1); }
 .ask-row textarea::placeholder { color: rgb(255 255 255 / .55); }
 .ask-tools { display: flex; align-items: center; gap: 8px; height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: height .35s cubic-bezier(.22,1,.36,1), opacity .25s, visibility .35s; }
-.ask-tools small { margin-right: auto; padding-left: 6px; font: 10px var(--font-label), monospace; color: rgb(255 255 255 / .45); }
+.ask-tools small { margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; padding-left: 6px; font: 10px var(--font-label), monospace; color: rgb(255 255 255 / .45); }
 .ask-tools button { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; transition: background .2s, opacity .2s; }
 .ask-mic { color: rgb(255 255 255 / .7); }
 .ask-send { background: var(--orange); color: #fff; }
@@ -20,9 +20,22 @@
 .ask-box:is(:hover, :focus-within, .filled) textarea { height: 76px; overflow: auto; }
 .ask-box:is(:hover, :focus-within, .filled) .ask-tools { height: 40px; opacity: 1; visibility: visible; }
 
-.ask-note { display: flex; align-items: center; gap: 6px; border-radius: 99px; padding: 8px 8px 8px 16px; background: #fff; color: var(--ink); font-size: 13px; box-shadow: 0 10px 30px rgb(23 20 18 / .18); }
-.ask-note a { font-weight: 700; color: var(--orange); }
-.ask-note button { width: 22px; height: 22px; border-radius: 50%; cursor: pointer; font-size: 15px; line-height: 1; }
+/* consent, shown in the open box until accepted */
+.ask-consent { display: none; align-items: center; gap: 6px; padding: 2px 2px 8px 6px; font-size: 11px; line-height: 1.35; color: rgb(255 255 255 / .7); }
+.ask-consent p { flex: 1; }
+.ask-consent button { flex: none; border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; background: rgb(255 255 255 / .12); color: #fff; }
+.ask-consent button:first-of-type { background: var(--orange); }
+.ask-box:is(:hover, :focus-within, .filled) .ask-consent { display: flex; }
+
+/* answers */
+.ask-chat { width: min(540px, calc(100vw - 32px)); border-radius: 18px; background: #fff; color: var(--ink); box-shadow: 0 16px 44px rgb(23 20 18 / .22); overflow: hidden; }
+.ask-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px 0 16px; font-size: 12px; }
+.ask-head a { font-weight: 700; color: var(--orange); }
+.ask-head button { width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-size: 17px; line-height: 1; }
+.ask-log { max-height: min(320px, 45vh); overflow-y: auto; overscroll-behavior: contain; padding: 6px 16px 14px; display: grid; gap: 12px; }
+.ask-turn { display: grid; gap: 6px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.ask-q { justify-self: end; max-width: 85%; border-radius: 14px 14px 4px 14px; padding: 7px 12px; background: var(--ink); color: #fff; }
+.ask-a { max-width: 92%; white-space: pre-wrap; }
 
 @media (max-width: 900px) {
   .ask { bottom: calc(14px + env(safe-area-inset-bottom)); }

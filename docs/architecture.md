@@ -123,7 +123,13 @@ npm start       # serve the production build
 
 ## Ask bar
 
-`components/layout/AskBar.jsx` (styles in `styles/ask.css`) is the "Ask anything" input at the bottom of every page. It is design only: connect the model inside its `send()` function. `Frame.jsx` hides it while the "See more work" ring fills the screen.
+`components/layout/AskBar.jsx` (styles in `styles/ask.css`) is the "Ask anything" input at the bottom of every page. `Frame.jsx` hides it while the "See more work" ring fills the screen.
+
+- It posts to `app/api/ask/route.js`, which calls Google's Gemini API. The key is `GEMINI_API_KEY`, in `.env.local` locally (git-ignored) and in the host's environment variables. Never put it in client code or prefix it with `NEXT_PUBLIC_`.
+- What the bot knows, and its "only about Abid" rules, are in `lib/askContext.js`. It reads `lib/profile.js`, `lib/site.js` and the blog titles.
+- The model defaults to `gemini-3.5-flash-lite`; `GEMINI_MODEL` overrides it.
+- Chats are recorded only after the visitor presses Accept. `lib/chatLog.js` saves them to Upstash Redis as `chat:<date>-<random>` lists and keeps them 90 days. It needs `KV_REST_API_URL` and `KV_REST_API_TOKEN` (the Vercel Upstash integration adds both); without them nothing is saved and chat still works. No IP address is stored.
+- Limits: 300 characters a question, 5 questions a minute per visitor, plus Google's free quota.
 
 ## Performance
 

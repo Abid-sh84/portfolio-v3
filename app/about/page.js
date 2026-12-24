@@ -29,9 +29,13 @@ export default function About() {
         <div>
           <p className="label">About me · {personalInfo.name}</p>
           <h1>
-            One developer. <span>One conversation.</span>
+            Curious mind. <span>Engineering mindset</span>
           </h1>
-          <p className="ab-intro">{personalInfo.intro} No account layers, no handoffs: the person you talk to writes the code.</p>
+          <p className="ab-intro">
+            I&apos;m a Full Stack Developer who enjoys understanding how things work, solving complex problems, and turning ideas into
+            functional products. From frontend experiences to backend architecture, APIs and databases, I enjoy working across the
+            entire stack. I also leverage AI-assisted development to experiment faster, build smarter and bring ideas to life.
+          </p>
           <ul className="ab-chips">
             <li>{contact.city}</li>
             <li>{job.title} at {job.company}</li>
