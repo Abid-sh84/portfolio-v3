@@ -77,9 +77,8 @@
   --color-green-400: hsl(var(--green));
   --color-green-500: hsl(var(--green));
   --color-green-600: hsl(var(--green));
-  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-sans: system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-pixel: var(--font-pixel-face), monospace;
 }
 
 /* ── Base reset ── */
@@ -133,10 +132,6 @@
   background: hsl(var(--muted-foreground) / 0.5);
 }
 
-/* ── Pixel logo ── */
-.font-pixel {
-  font-family: var(--font-pixel-face), monospace;
-}
 
 /* ── One soft entrance for the hero ── */
 @keyframes fadeInUp {

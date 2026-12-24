@@ -1,21 +1,12 @@
-import { Geist, Geist_Mono, Press_Start_2P } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/shared/ThemeProvider";
 import "./globals.css";
 
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist",
-});
-
+// the display and text fonts load in components/layout/Shell.jsx; this one is for code in blog posts
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
-});
-
-const pixel = Press_Start_2P({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-pixel-face",
+  preload: false,
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.abids.tech";
@@ -32,9 +23,9 @@ export const metadata = {
     canonical: SITE_URL,
   },
   icons: {
-    icon: "/abid-img.png",
-    shortcut: "/abid-img.png",
-    apple: "/abid-img.png",
+    icon: "/icon-96.png",
+    shortcut: "/icon-96.png",
+    apple: "/apple-icon-180.png",
   },
   openGraph: {
     type: "website",
@@ -71,7 +62,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${geistMono.variable} ${pixel.variable}`}
+      className={geistMono.variable}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

@@ -37,12 +37,14 @@ references/          Design recordings, kept local (.mov files are git-ignored)
 | 1 | Headline, photo, logo strip | `Hero.jsx` | `hero` | `.hero` |
 | 2 | About-me video | `Showreel.jsx` | `reel` | `.reel` |
 | 3 | My toolkit | `Toolkit.jsx` | `toolkit` | `.toolkit` |
-| 4 | See more work (ring) | `WorkRing.jsx` | `ring` | `.more` |
+| 4 | Engineering Focus (3D spiral) | `Exploring.jsx` + `ExploringScene.jsx`, styles in `styles/exploring.css` | `exploring` | `.explore` |
 | 5 | What I ship (stacked cards) | `ProjectStack.jsx` | `projectCards` | `.services` |
 | 6 | From my blog | `BlogSection.jsx` + `BlogFan.jsx` | posts in `content/blogs/` | `.words` |
 | 7 | Developer & content creator | `CreatorRing.jsx` | `reelCovers` | `.team` |
 
 The CSS class names are older than the component names, so use this table to match them.
+
+`WorkRing.jsx` (the "See more work" ring, content `ring`) is still used on the service and industry pages.
 
 ## Routes
 
@@ -118,3 +120,17 @@ npm start       # serve the production build
 - Placeholders: `Project 03`–`07` in `work`, the `quote` on the contact page, and the two "Coming soon" cards.
 - These packages in `package.json` no longer appear to be imported and can be removed after a test build: `@radix-ui/*`, `class-variance-authority`, `@next/mdx`, `@mdx-js/*`.
 - `next.config.mjs` allows remote images from any host; narrow it if you don't need that.
+
+## Ask bar
+
+`components/layout/AskBar.jsx` (styles in `styles/ask.css`) is the "Ask anything" input at the bottom of every page. It is design only: connect the model inside its `send()` function. `Frame.jsx` hides it while the "See more work" ring fills the screen.
+
+## Performance
+
+Rules that keep scrolling smooth:
+
+- **Nothing runs off screen.** `Frame.jsx` adds `.paused` to `.hero`, `.toolkit`, `.explore` and `.ab-photo` when they leave the screen, which stops their looping CSS animations. Add a new section there if it has one. Frame loops (`useAnimationFrame`, WebGL) must also stop when out of view, as in `CreatorRing.jsx` and `ExploringScene.jsx`.
+- **No GSAP ScrollTrigger.** It keeps a frame loop running on every section. `Exploring.jsx` uses a scroll listener with `gsap.quickTo` instead.
+- **three.js loads after the page settles** and draws one frame early, so there is no freeze on arrival. Import only the classes you use and list them in `extend()`.
+- **Don't put a `color` transition on `.studio`.** It restyles every element on the page each frame.
+- **Images:** keep sources under about 500 KB. **Video:** phones get `reel.mobileVideo` (720p); replace both files together.

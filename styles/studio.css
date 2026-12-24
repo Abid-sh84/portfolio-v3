@@ -3,11 +3,13 @@
 .studio h1, .studio h2, .studio h3, .studio .frame-logo, .studio .wordmark, .studio .card-word, .studio .team-stage p { font-family: var(--font-display), sans-serif; font-weight: 700; letter-spacing: -0.035em; line-height: 0.95; }
 .studio section[id], .studio footer[id] { scroll-margin-top: 0; }
 
+/* set by Frame.jsx on sections that are off screen */
+.studio .paused * { animation-play-state: paused !important; }
+
 /* frame */
 .frame { color: var(--ink); }
-.frame-logo, .frame-call, .dock, .menu-btn, .progress, .clock { position: fixed; z-index: 60; transition: color .3s, background .3s; }
+.frame-logo, .dock, .menu-btn, .progress, .clock { position: fixed; z-index: 60; transition: color .3s, background .3s; }
 .frame-logo { top: 20px; left: 24px; font-size: 22px; line-height: .85 !important; }
-.frame-call { top: 24px; right: 24px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 10px 14px; border-radius: 8px; }
 .dock { left: 24px; top: 50%; translate: 0 -50%; display: grid; gap: 8px; }
 .dock a { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 8px; background: rgb(142 130 124 / .1); color: var(--taupe); transition: transform .2s, background .2s; }
 .dock a:hover { transform: scale(1.12) translateX(4px); background: rgb(142 130 124 / .25); }
@@ -16,16 +18,11 @@
 .progress i { position: absolute; left: -4px; width: 9px; height: 9px; border-radius: 50%; border: 1px solid currentColor; background: currentColor; }
 .clock { right: 24px; bottom: 14px; font-size: 12px; color: var(--taupe); }
 .frame-dark .frame-logo, .frame-dark .menu-btn, .frame-dark .progress { color: #fff; }
-.frame-dark .frame-call { background: #fff; color: var(--ink); }
 .frame-dark .dock a { background: rgb(255 255 255 / .1); color: #fff; }
-.pill { position: fixed; left: 50%; bottom: 22px; z-index: 55; display: flex; align-items: center; gap: 56px; padding: 6px 6px 6px 22px; border-radius: 99px; background: rgb(120 112 108 / .6); backdrop-filter: blur(14px); color: #fff; font-size: 12px; white-space: nowrap; }
-.pill strong { display: flex; align-items: center; gap: 12px; background: #fff; color: var(--ink); border-radius: 99px; padding: 5px 6px 5px 18px; text-transform: uppercase; font-size: 11px; }
-.pill img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
 .menu { position: fixed; inset: 0; z-index: 70; background: var(--ink); color: #fff; display: grid; place-content: center; justify-items: center; gap: 6px; font-family: var(--font-display), sans-serif; font-size: clamp(32px, 7vh, 64px); font-weight: 700; }
 .menu a:hover { color: var(--orange); }
 .menu-list { display: contents; }
 .menu-list svg { display: none; }
-.pill i { display: none; }
 .menu-call { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-top: 24px; text-transform: uppercase; }
 .frame:has(.menu) .menu-btn { color: #fff; }
 
@@ -34,13 +31,8 @@
 .hero h1 { font-size: clamp(44px, 7.6vw, 124px); }
 .hero .mask { display: block; overflow: hidden; padding: 0 .1em .08em; margin-bottom: -.08em; }
 .hero .mask > span { display: block; }
-.hero h1 em { color: var(--orange); font-style: normal; font-size: .8em; }
 .logos { display: flex; justify-content: center; gap: 36px; margin: 7vh 0; height: 24px; color: var(--taupe); font: 600 15px var(--font-display), sans-serif; white-space: nowrap; overflow: hidden; }
 .hero-copy p { max-width: 440px; font-size: 19px; line-height: 1.3; margin: 0 auto 22px; }
-.hero-copy a { display: inline-flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 700; text-transform: uppercase; }
-.hero-copy span { display: flex; }
-.hero-copy img, .hero-copy i { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
-.hero-copy i { display: grid; place-items: center; background: var(--ink); color: #fff; margin-left: -6px; }
 
 /* showreel */
 .reel { height: 260vh; margin-top: -10vh; }
@@ -92,9 +84,10 @@
 
 /* see more work */
 .more { height: 270vh; transition: background .4s; }
+.toolkit + .more { margin-top: 10vh; } /* breathing room between the toolkit and the ring */
 .more.is-dark { background: var(--ink); }
 .more-pin { position: sticky; top: 0; height: 100vh; overflow: clip; display: grid; place-items: center; }
-.tile { position: absolute; left: 50%; top: 50%; width: 17vmin; height: 17vmin; border-radius: 1.6vmin; overflow: hidden; background: #333; display: grid; place-items: center; color: #fff; font: 700 2.6vmin var(--font-display), sans-serif; }
+.tile { will-change: transform; position: absolute; left: 50%; top: 50%; width: 17vmin; height: 17vmin; border-radius: 1.6vmin; overflow: hidden; background: #333; display: grid; place-items: center; color: #fff; font: 700 2.6vmin var(--font-display), sans-serif; }
 .tile img { object-fit: cover; }
 .more h2 a { display: block; transition: color .3s; }
 .more h2 a:hover, .more h2 a:focus-visible { color: #fff; }
@@ -155,10 +148,13 @@
 
 /* closing */
 .finale { min-height: 100vh; padding-top: 18vh; overflow: clip; }
-.studio, .finale, .studio .team { transition: background-color .6s, color .6s; }
+/* text colour fades only on the two sections you can see; on .studio it restyled the whole page every frame */
+.studio { transition: background-color .6s; }
+.finale, .studio .team { transition: background-color .6s, color .6s; }
 .finale[data-tone="dark"] { background: var(--ink); color: #fff; }
 /* on pages with the team ring, everything turns dark together */
-.studio:has(.team):has(.finale[data-tone="dark"]) { background: var(--ink); color: #fff; }
+.studio:has(.team):has(.finale[data-tone="dark"]) { background: var(--ink); }
+.studio:has(.finale[data-tone="dark"]) .team { color: #fff; }
 .fan article:not(.alt) { color: var(--ink); }
 .cta { position: relative; display: grid; justify-items: center; gap: 30px; text-align: center; padding: 0 24px; }
 .cta h2 { font-size: clamp(48px, 7.4vw, 118px); }
@@ -177,8 +173,7 @@
 .wordmark { text-align: center; font-size: 18.6vw; color: color-mix(in srgb, currentColor 13%, transparent); white-space: nowrap; line-height: .8 !important; padding-bottom: 48px; }
 
 @media (max-width: 900px) {
-  .dock, .progress, .clock, .pill > span { display: none; }
-  .pill { gap: 0; padding: 6px; }
+  .dock, .progress, .clock { display: none; }
   .reel { height: 200vh; }
   .reel { margin-top: -30vh; }
   .reel-box { width: calc(100vw - 40px + 40px * var(--t, 0)); height: calc(56vw + (100svh - 56vw) * var(--t, 0)); }
@@ -210,13 +205,12 @@
 /* ── Type scale, measured from the reference at 1440px wide ── */
 .studio { font-family: var(--font-text), Arial, sans-serif; }
 .studio h1, .studio h2, .studio h3, .studio .wordmark, .studio .team-stage p, .studio .card-word { letter-spacing: -0.045em; }
-.studio .frame-call, .studio .menu-btn, .studio .pill strong, .studio .hero-copy a, .studio .cta-btn, .studio .team-link,
+.studio .menu-btn, .studio .cta-btn, .studio .team-link,
 .studio .service-link, .studio .cols a, .studio .card-tag b {
   font-family: var(--font-display), sans-serif; font-weight: 900; letter-spacing: -0.02em;
 }
 
 .studio .frame-logo { font-size: 25px; left: 24px; top: 24px; }
-.studio .frame-call { font-size: 13px; padding: 9px 11px; }
 .studio .menu-btn { font-size: 17px; left: 44px; bottom: 24px; }
 .studio .clock { font-size: 14px; bottom: 24px; }
 .studio .dock { left: 32px; }
@@ -230,7 +224,6 @@
 .studio .logos span { padding-right: 36px; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .studio .hero-copy p { font-size: clamp(19px, 1.94vw, 34px); font-weight: 500; line-height: 1.14; max-width: 17.5em; }
-.studio .hero-copy a { font-size: 13px; }
 
 .studio .more h2 { font-size: 15vmin; line-height: .8; }
 .studio .services > h2 { font-size: clamp(36px, 5vw, 96px); line-height: .9; }
@@ -276,7 +269,7 @@
 @media (max-width: 900px) { .studio .words h2 { text-align: left; } }
 
 /* video play/pause sits in the corner, clear of the text in the clip */
-.studio .has-video .reel-btn { left: auto; top: auto; translate: none; right: 16px; bottom: calc(16px + 52px * var(--t, 0)); width: 44px; height: 44px; }
+.studio .has-video .reel-btn { backdrop-filter: none; left: auto; top: auto; translate: none; right: 16px; bottom: calc(16px + 52px * var(--t, 0)); width: 44px; height: 44px; }
 /* phones: a 16:9 clip can't fill a tall screen, so it stays a card that widens to the edges */
 @media (max-width: 900px) {
   .studio .reel.reel-video { height: auto; margin: 0; }

@@ -18,8 +18,8 @@ function Tile({ item, i, p, zoom, mobile }) {
   const n = ring.length;
   const k = i - (n - 1) / 2; // position in the fan
   const transform = useTransform([p, zoom], ([v, z]) => {
-    const t = ease((v - 0.04) / 0.32);
-    const angle = (i / n) * Math.PI * 2 + v * Math.PI * 1.6;
+    const t = ease(v / 0.32);
+    const angle = (i / n) * Math.PI * 2 + v * Math.PI * 2.3;
     const radius = (mobile ? 37 : 39) * z; // z shrinks while the title is hovered
     const step = mobile ? 8.5 : 11; // spread of the opening fan
     const x = lerp(k * step, Math.cos(angle) * radius, t);
@@ -43,11 +43,11 @@ export default function WorkRing() {
   const zoom = useSpring(1, { stiffness: 190, damping: 22 });
   const shrink = (e) => e.pointerType !== "touch" && zoom.set(0.81);
   const grow = () => zoom.set(1);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.75", "end end"] }); // starts as the first cards show
   const p = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
-  const titleY = useTransform(p, [0.04, 0.34], ["60vh", "0vh"]);
+  const titleY = useTransform(p, [0, 0.3], ["60vh", "0vh"]);
 
-  useMotionValueEvent(scrollYProgress, "change", (v) => setDark(v > 0.04));
+  useMotionValueEvent(scrollYProgress, "change", (v) => setDark(v > 0.3)); // goes dark once the section fills the screen
 
   return (
     <section ref={ref} className={`more ${dark ? "is-dark" : ""}`} data-tone={dark ? "dark" : undefined}>

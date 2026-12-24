@@ -1,6 +1,5 @@
 import Image from "next/image";
-import { Phone } from "lucide-react";
-import { contact, hero } from "@/lib/site";
+import { hero } from "@/lib/site";
 
 export default function Hero() {
   return (
@@ -10,7 +9,6 @@ export default function Hero() {
           <span className="mask" key={line}>
             <span className="rise" style={{ animationDelay: `${i * 80}ms` }}>
               {line}
-              {i === 0 && <em aria-hidden="true">©</em>}
             </span>
           </span>
         ))}
@@ -30,13 +28,6 @@ export default function Hero() {
 
       <div className="hero-copy">
         <p>{hero.text}</p>
-        <a href={contact.call}>
-          Book an intro call
-          <span>
-            <Image src={contact.avatar} alt="" width={24} height={24} />
-            <i><Phone size={11} aria-hidden="true" /></i>
-          </span>
-        </a>
       </div>
 
       <div className="logos" aria-label={`Tools: ${hero.logos.join(", ")}`}>

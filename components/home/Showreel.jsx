@@ -45,7 +45,10 @@ export default function Showreel() {
       <div className="reel-pin">
         <motion.div className={reel.video ? "reel-box has-video" : "reel-box"} data-tone={full && !(mobile && reel.video) ? "dark" : undefined} style={{ "--t": grow, borderRadius: radius }}>
           {reel.video ? (
-            <video ref={video} src={reel.video} poster={reel.poster} loop muted playsInline preload="auto" aria-label="About Abid Shaikh: full stack developer in Thane, and what I do" />
+            <video ref={video} poster={reel.poster} loop muted playsInline preload="metadata" aria-label="About Abid Shaikh: full stack developer in Thane, and what I do">
+              {reel.mobileVideo && <source src={reel.mobileVideo} type="video/mp4" media="(max-width: 900px)" />}
+              <source src={reel.video} type="video/mp4" />
+            </video>
           ) : (
             <AnimatePresence initial={false}>
               <motion.div key={slide} className="reel-slide" initial={{ clipPath: "inset(0 0 0 100%)", scale: 1.08 }} animate={{ clipPath: "inset(0 0 0 0%)", scale: 1 }} exit={{ opacity: 0.99 }} transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}>

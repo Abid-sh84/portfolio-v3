@@ -4,6 +4,7 @@ import Frame from "./Frame";
 import Finale from "./Finale";
 import "@/styles/studio.css";
 import "@/styles/pages.css";
+import "@/styles/ask.css";
 
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-display" });
 const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-text" });

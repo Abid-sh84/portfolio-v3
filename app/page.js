@@ -2,7 +2,7 @@ import Shell from "@/components/layout/Shell";
 import Hero from "@/components/home/Hero";
 import Showreel from "@/components/home/Showreel";
 import Toolkit from "@/components/home/Toolkit";
-import WorkRing from "@/components/home/WorkRing";
+import Exploring from "@/components/home/Exploring";
 import ProjectStack from "@/components/home/ProjectStack";
 import BlogSection from "@/components/home/BlogSection";
 import CreatorRing from "@/components/home/CreatorRing";
@@ -14,7 +14,7 @@ export default function Home() {
       <Hero />
       <Showreel />
       <Toolkit />
-      <WorkRing />
+      <Exploring />
       <ProjectStack />
       <BlogSection />
       <CreatorRing />

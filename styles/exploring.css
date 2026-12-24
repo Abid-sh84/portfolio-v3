@@ -1,0 +1,45 @@
+/* "Engineering Focus" 3D spiral on the home page. */
+.explore { position: relative; height: 420vh; background: #0f0d0c; color: #fff; }
+.toolkit + .explore { margin-top: 10vh; }
+.xp-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+.xp-canvas, .xp-scene, .xp-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xp-head { position: relative; z-index: 3; padding: 9vh 24px 0; text-align: center; pointer-events: none; }
+.studio .xp-head h2 { font-size: clamp(36px, 5.6vw, 96px); line-height: .9; }
+.xp-head h2 span { color: var(--orange); }
+.xp-head p { margin-top: 12px; font-size: clamp(14px, 1.3vw, 19px); opacity: .65; }
+
+.xp-stage { position: absolute; inset: 24vh 0 14vh; perspective: 1400px; mask-image: linear-gradient(transparent, #000 12%, #000 86%, transparent); }
+.xp-tilt { position: absolute; inset: 0; transform-style: preserve-3d; }
+.xp-card { position: absolute; left: 50%; top: 50%; width: min(440px, 78vw); transform: translate(-50%, -50%); transform-style: preserve-3d; }
+.xp-face { position: relative; border-radius: 20px; padding: 28px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); background: linear-gradient(155deg, color-mix(in srgb, var(--accent) 22%, #191513), #161210 62%); box-shadow: 0 30px 60px rgb(0 0 0 / .45); }
+.xp-face:hover { border-color: var(--accent); box-shadow: 0 30px 70px color-mix(in srgb, var(--accent) 35%, transparent); }
+.xp-status { display: flex; align-items: center; gap: 8px; width: max-content; margin-left: auto; border-radius: 99px; padding: 5px 11px; background: rgb(255 255 255 / .08); font: 700 10px var(--font-label), monospace; letter-spacing: .12em; color: var(--accent); }
+.xp-status i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: xp-pulse 1.6s ease-in-out infinite; }
+.studio .xp-icon { width: 40px; height: 40px; margin: -14px 0 18px; color: var(--accent); }
+.studio .xp-face h3 { font-size: 34px; line-height: 1; }
+.xp-text { margin: 10px 0 18px; font-size: 15px; line-height: 1.4; opacity: .75; }
+.xp-face ul { display: flex; flex-wrap: wrap; gap: 6px; }
+.xp-face li { border-radius: 6px; border: 1px solid rgb(255 255 255 / .16); padding: 4px 9px; font: 600 11px var(--font-label), monospace; }
+@keyframes xp-pulse { 50% { opacity: .25; } }
+
+.xp-foot { position: absolute; z-index: 3; left: 0; right: 0; bottom: 84px; display: flex; justify-content: center; align-items: center; gap: 24px; font: 700 11px var(--font-label), monospace; }
+.xp-foot b { color: var(--orange); }
+.xp-foot a { display: flex; align-items: center; gap: 4px; border-bottom: 2px solid var(--orange); text-transform: uppercase; }
+
+@media (max-width: 900px) {
+  .xp-head { padding-top: 96px; }
+  .xp-stage { inset: 190px 0 130px; }
+  .xp-face { padding: 20px; }
+  .studio .xp-face h3 { font-size: 26px; }
+}
+
+/* no motion wanted: a plain grid instead of the pinned spiral */
+@media (prefers-reduced-motion: reduce) {
+  .explore { height: auto; }
+  .xp-pin { position: relative; height: auto; padding-bottom: 80px; }
+  .xp-canvas { display: none; }
+  .xp-stage { position: static; perspective: none; mask-image: none; }
+  .xp-tilt { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; max-width: 1100px; margin: 48px auto 0; padding: 0 24px; }
+  .xp-card { position: static; width: auto; transform: none; }
+  .xp-status i { animation: none; }
+}

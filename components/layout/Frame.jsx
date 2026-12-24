@@ -1,20 +1,19 @@
 "use client";
 
-// The fixed frame around the page: logo, call button, dock, menu, progress line, clock, call pill.
-import Image from "next/image";
+// The fixed frame around the page: logo, dock, menu, progress line, clock, ask bar.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Briefcase, FileText, House, Layers, Mail, Phone, Smile } from "lucide-react";
 import { contact } from "@/lib/site";
-import useMobile from "@/hooks/useMobile";
+import AskBar from "./AskBar";
 
 const nav = [
   ["Home", "/", House],
+  ["About", "/about", Smile],
   ["Work", "/works", Briefcase],
   ["Services", "/services/web-apps", Layers],
-  ["About", "/about", Smile],
   ["Blog", "/blog", FileText],
   ["Contact", "/contact", Mail],
 ];
@@ -22,40 +21,55 @@ const nav = [
 export default function Frame() {
   const pathname = usePathname();
   const [dark, setDark] = useState(false);
-  const [pill, setPill] = useState(false);
+  const [ring, setRing] = useState(false); // the "See more work" ring fills the screen
   const [open, setOpen] = useState(false);
   const [time, setTime] = useState("");
-  const mobile = useMobile();
   const { scrollYProgress } = useScroll();
   const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
   const dotTop = useTransform(smooth, [0, 1], ["0%", "100%"]);
 
+  // Looping CSS animations keep the browser drawing even when nobody sees them, so pause them off screen.
   useEffect(() => {
+    const observer = new IntersectionObserver((entries) =>
+      entries.forEach((entry) => entry.target.classList.toggle("paused", !entry.isIntersecting))
+    );
+    document.querySelectorAll(".hero, .toolkit, .explore, .ab-photo").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  useEffect(() => {
+    // look elements up once; this runs on every scroll frame
+    const pinned = document.querySelector(".more");
+    const team = document.querySelector(".team");
+    let darkParts = [];
+    const findDark = () => {
+      darkParts = [...document.querySelectorAll('[data-tone="dark"]')];
+    };
+
     const onScroll = () => {
       // white chrome while a dark section sits under the header
-      setDark(Boolean(
-        // the closing section darkens the whole page, not just itself
-        document.querySelector('.studio:has(.team) .finale[data-tone="dark"]') ||
-          [...document.querySelectorAll('[data-tone="dark"]')].some((el) => {
-            const r = el.getBoundingClientRect();
-            return r.top <= 40 && r.bottom >= 40;
-          })
-      ));
-      const from = document.getElementById("toolkit")?.getBoundingClientRect().top;
-      const to = document.getElementById("from-blog")?.getBoundingClientRect().top;
-      // the pill would sit on top of the bottom card while the "See more" ring is there
-      const ring = document.querySelector(".more")?.getBoundingClientRect();
-      const onRing = ring && ring.top < innerHeight && ring.bottom > innerHeight - 100;
-      setPill(from < innerHeight * 0.4 && to > innerHeight * 0.2 && !onRing);
+      setDark(darkParts.some((el) => {
+        // with the creator ring on the page, the closing section darkens everything
+        if (team && el.classList.contains("finale")) return true;
+        const r = el.getBoundingClientRect();
+        return r.top <= 40 && r.bottom >= 40;
+      }));
+      // the ask bar would sit on top of the ring's lowest card
+      const box = pinned?.getBoundingClientRect();
+      setRing(Boolean(box && box.top < innerHeight && box.bottom > innerHeight - 100));
     };
     const tick = () =>
       setTime(new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: contact.timeZone }));
+    findDark();
     onScroll();
     tick();
     const timer = setInterval(tick, 10000);
     addEventListener("scroll", onScroll, { passive: true });
     // sections flip their tone after a render, so watch for that too
-    const observer = new MutationObserver(onScroll);
+    const observer = new MutationObserver(() => {
+      findDark();
+      onScroll();
+    });
     observer.observe(document.getElementById("main-content").parentElement, { subtree: true, attributeFilter: ["data-tone"] });
     return () => {
       observer.disconnect();
@@ -71,8 +85,6 @@ export default function Frame() {
         <br />
         Shaikh
       </Link>
-      <a href={contact.call} className="frame-call">Book a call now</a>
-
       <nav className="dock" aria-label="Sections">
         {nav.map(([label, href, Icon]) => (
           <Link key={label} href={href} aria-label={label} title={label} aria-current={pathname === href ? "page" : undefined}>
@@ -93,25 +105,9 @@ export default function Frame() {
         {contact.city} <b>{time}</b>
       </p>
 
+      <AskBar hidden={ring} />
+
       <AnimatePresence>
-        {(pill || mobile) && (
-          <motion.a
-            key="pill"
-            href={contact.call}
-            className="pill"
-            initial={{ y: 90, x: "-50%", opacity: 0 }}
-            animate={{ y: 0, x: "-50%", opacity: 1 }}
-            exit={{ y: 90, x: "-50%", opacity: 0 }}
-            transition={{ type: "spring", stiffness: 260, damping: 26 }}
-          >
-            <span>Book a free discovery call</span>
-            <strong>
-              Book a call
-              <Image src={contact.avatar} alt="" width={26} height={26} />
-              <i aria-hidden="true"><Phone size={12} /></i>
-            </strong>
-          </motion.a>
-        )}
         {open && (
           <motion.div
             key="menu"

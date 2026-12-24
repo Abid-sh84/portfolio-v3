@@ -1,0 +1,32 @@
+/* "Ask anything" bar. Closed it is a small pill-shaped input; on hover or focus it opens into a box. */
+.ask { position: fixed; z-index: 55; left: 50%; bottom: 18px; translate: -50% 0; width: max-content; max-width: calc(100vw - 32px); display: grid; justify-items: center; gap: 8px; transition: translate .35s, opacity .35s, visibility .35s; }
+.ask-hidden { translate: -50% 140%; opacity: 0; visibility: hidden; }
+.ask-box { width: min(320px, calc(100vw - 32px)); border-radius: 18px; padding: 7px; color: #fff; background: radial-gradient(120px 70px at 0 0, rgb(255 119 34 / .38), transparent 70%), var(--ink); border: 1px solid rgb(255 255 255 / .14); box-shadow: 0 14px 40px rgb(23 20 18 / .22); transition: width .35s cubic-bezier(.22,1,.36,1), border-color .25s, box-shadow .25s; }
+.frame-dark .ask-box { background: radial-gradient(120px 70px at 0 0, rgb(255 119 34 / .38), transparent 70%), #221d1a; border-color: rgb(255 255 255 / .22); }
+.ask-row { display: flex; align-items: flex-start; gap: 10px; }
+.ask-row img { width: 34px; height: 34px; flex: none; border-radius: 11px; object-fit: cover; background: var(--orange); }
+.ask-row textarea { flex: 1; min-width: 0; height: 34px; resize: none; border: 0; outline: 0; background: transparent; color: inherit; font: 500 15px/20px var(--font-text), sans-serif; padding: 7px 4px; overflow: hidden; transition: height .35s cubic-bezier(.22,1,.36,1); }
+.ask-row textarea::placeholder { color: rgb(255 255 255 / .55); }
+.ask-tools { display: flex; align-items: center; gap: 8px; height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: height .35s cubic-bezier(.22,1,.36,1), opacity .25s, visibility .35s; }
+.ask-tools small { margin-right: auto; padding-left: 6px; font: 10px var(--font-label), monospace; color: rgb(255 255 255 / .45); }
+.ask-tools button { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; transition: background .2s, opacity .2s; }
+.ask-mic { color: rgb(255 255 255 / .7); }
+.ask-send { background: var(--orange); color: #fff; }
+.ask-tools button:disabled { cursor: default; }
+.ask-send:disabled { background: rgb(255 255 255 / .14); color: rgb(255 255 255 / .5); }
+
+/* open */
+.ask-box:is(:hover, :focus-within, .filled) { width: min(540px, calc(100vw - 32px)); border-color: rgb(255 119 34 / .7); box-shadow: 0 20px 50px rgb(23 20 18 / .32); }
+.ask-box:is(:hover, :focus-within, .filled) textarea { height: 76px; overflow: auto; }
+.ask-box:is(:hover, :focus-within, .filled) .ask-tools { height: 40px; opacity: 1; visibility: visible; }
+
+.ask-note { display: flex; align-items: center; gap: 6px; border-radius: 99px; padding: 8px 8px 8px 16px; background: #fff; color: var(--ink); font-size: 13px; box-shadow: 0 10px 30px rgb(23 20 18 / .18); }
+.ask-note a { font-weight: 700; color: var(--orange); }
+.ask-note button { width: 22px; height: 22px; border-radius: 50%; cursor: pointer; font-size: 15px; line-height: 1; }
+
+@media (max-width: 900px) {
+  .ask { bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .ask-row textarea { font-size: 16px; } /* smaller than 16px makes iPhones zoom in */
+  .ask-tools small { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) { .ask, .ask-box, .ask-row textarea, .ask-tools { transition: none; } }
