@@ -16,7 +16,8 @@ import {
   getBlogsByCategory,
   getBlogsByTag,
 } from "@/lib/blog";
-import { generateWebSiteSchema, SITE_URL } from "@/lib/seo";
+import { generateBlogListSchema, SITE_URL } from "@/lib/seo";
+import JsonLd from "@/components/shared/JsonLd";
 import { PostCard } from "@/components/shared/parts";
 
 // ── Metadata ───────────────────────────────────────────────────────────────
@@ -24,7 +25,7 @@ import { PostCard } from "@/components/shared/parts";
 // NOTE: This is NOT used when filters (?category= or ?tag=) are active;
 //       those filtered pages get noindex via the Page Component below
 //       (see the <meta name="robots"> injection approach).
-export const metadata = {
+const listMetadata = {
   title: "Blog — Abid Shaikh | Full Stack Developer",
   description:
     "Technical articles on Full Stack Development, Next.js, MERN stack, SEO strategy, and AI integration by Abid Shaikh.",
@@ -68,6 +69,12 @@ export const metadata = {
   },
 };
 
+// Filtered views (?category= or ?tag=) are thin copies of /blog, so keep them out of the index.
+export async function generateMetadata({ searchParams }) {
+  const params = await searchParams;
+  if (!params?.category && !params?.tag) return listMetadata;
+  return { ...listMetadata, robots: { index: false, follow: true } };
+}
 
 // ── Page Component ─────────────────────────────────────────────────────────
 export default async function BlogPage({ searchParams }) {
@@ -89,22 +96,9 @@ export default async function BlogPage({ searchParams }) {
     displayedBlogs = getBlogsByTag(activeTag);
   }
 
-  const websiteSchema = generateWebSiteSchema();
-
   return (
     <>
-      {/* Prevent filtered URLs (/blog?category=X or /blog?tag=Y) from being
-          indexed — they are thin duplicate views of the main /blog listing.
-          The main /blog page (no filters) is unaffected (index: true via metadata). */}
-      {isFiltered && (
-        <meta name="robots" content="noindex, follow" />
-      )}
-
-      {/* JSON-LD WebSite schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-      />
+      <JsonLd data={generateBlogListSchema(allBlogs)} />
 
       <header className="journal-head">
         <h1>Journal</h1>

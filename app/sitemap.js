@@ -42,7 +42,6 @@ export default function sitemap() {
     // ── Homepage ─────────────────────────────────────────────────────────
     {
       url: SITE_URL,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1.0,
     },
@@ -50,14 +49,14 @@ export default function sitemap() {
     // ── Blog listing page ─────────────────────────────────────────────────
     {
       url: `${SITE_URL}/blog`,
-      lastModified: new Date(),
+      lastModified: blogUrls.length ? new Date(Math.max(...blogUrls.map((b) => b.lastModified))) : undefined,
       changeFrequency: "weekly",
       priority: 0.9,
     },
 
     // ── Inner pages ──────────────────────────────────────────────────────
     ...[
-      "/works", "/about", "/pricing", "/contact", "/start-a-project", "/join-us",
+      "/works", "/about", "/pricing", "/contact", "/start-a-project", "/join-us", "/site-map",
       ...cases.map((c) => `/work/${c.slug}`),
       ...Object.keys(services).map((s) => `/services/${s}`),
       ...Object.keys(industries).map((s) => `/industries/${s}`),

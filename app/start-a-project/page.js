@@ -1,3 +1,5 @@
+import JsonLd from "@/components/shared/JsonLd";
+import { pageSchema } from "@/lib/schema";
 import Shell from "@/components/layout/Shell";
 import ContactForm from "@/components/pages/ContactForm";
 import BlogSection from "@/components/home/BlogSection";
@@ -6,11 +8,12 @@ import { Faq } from "@/components/shared/parts";
 import { pageMeta } from "@/lib/pages";
 import { hero } from "@/lib/site";
 
-export const metadata = pageMeta("/start-a-project", "Start a project", "Tell Abid Shaikh about your next project.");
+export const metadata = pageMeta("/start-a-project", "Start a project", "Tell Abid Shaikh about your next project: a web app, real-time feature, API or AI integration. Share your timeline and what success looks like.");
 
 export default function Start() {
   return (
     <Shell>
+      <JsonLd data={pageSchema("/start-a-project", "Start a project")} />
       <section className="start">
         <div>
           <h1>The right developer for your next project</h1>

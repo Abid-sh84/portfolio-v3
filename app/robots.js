@@ -4,7 +4,7 @@
  *
  * Rules:
  *  - All crawlers can access everything (homepage, blog, images, etc.)
- *  - Only internal Next.js paths and API routes are blocked
+ *  - Only API routes are blocked. Never block /_next/: it serves CSS, JS and images
  *  - Sitemap URL is explicitly declared so Google finds it instantly
  *
  * NOTE: Keep this simple. Multiple per-bot allow lists create parsing
@@ -22,7 +22,6 @@ export default function robots() {
         allow: "/",
         disallow: [
           "/api/",      // block internal API routes
-          "/_next/",    // block Next.js build artefacts
           "/private/",  // block any future private routes
         ],
       },

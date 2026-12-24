@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { personalInfo } from "@/lib/profile";
+import { hero } from "@/lib/site";
 
 export const alt = `${personalInfo.name}, ${personalInfo.title}`;
 export const size = { width: 1200, height: 630 };
@@ -23,8 +24,8 @@ export default function OpenGraphImage() {
         <div style={{ fontSize: 30, color: "#FB923C" }}>
           {`${personalInfo.name} · ${personalInfo.title}`}
         </div>
-        <div style={{ fontSize: 72, lineHeight: 1.15, maxWidth: 960 }}>
-          {personalInfo.headline}
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 72, lineHeight: 1.15 }}>
+          {hero.lines.map((line) => <div key={line}>{line}</div>)}
         </div>
         <div style={{ fontSize: 28, color: "#8F8F98" }}>abids.tech</div>
       </div>

@@ -1,7 +1,6 @@
 // Layout shared by the service and industry pages.
 import Shell from "@/components/layout/Shell";
 import Reveal from "@/components/shared/Reveal";
-import WorkRing from "@/components/home/WorkRing";
 import BlogSection from "@/components/home/BlogSection";
 import { CaseTile, Faq } from "@/components/shared/parts";
 import { contact } from "@/lib/site";
@@ -26,8 +25,6 @@ export default function Landing({ page }) {
           {page.columns.map((text) => <p key={text}>{text}</p>)}
         </div>
       </section>
-
-      <WorkRing />
 
       <section className="bento">
         <h2>

@@ -1,3 +1,5 @@
+import JsonLd from "@/components/shared/JsonLd";
+import { pageSchema } from "@/lib/schema";
 import { Check } from "lucide-react";
 import Shell from "@/components/layout/Shell";
 import Reveal from "@/components/shared/Reveal";
@@ -6,7 +8,7 @@ import { Faq } from "@/components/shared/parts";
 import { pageMeta } from "@/lib/pages";
 import { contact } from "@/lib/site";
 
-export const metadata = pageMeta("/pricing", "Pricing", "Work with Abid Shaikh on one project or on a monthly basis.");
+export const metadata = pageMeta("/pricing", "Pricing", "Two ways to work with Abid Shaikh: one scoped project with a price agreed up front, or ongoing monthly development with flexible priorities.");
 
 // No figures here on purpose: add your own when you have decided them.
 const plans = [
@@ -17,6 +19,7 @@ const plans = [
 export default function Pricing() {
   return (
     <Shell>
+      <JsonLd data={pageSchema("/pricing", "Pricing")} />
       <header className="land-hero center" data-tone="dark">
         <h1>Two ways to work together.</h1>
         <p>A single project, or a monthly arrangement. Both start with the same call.</p>

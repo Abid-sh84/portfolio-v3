@@ -1,9 +1,11 @@
+import JsonLd from "@/components/shared/JsonLd";
+import { pageSchema } from "@/lib/schema";
 import Link from "next/link";
 import Shell from "@/components/layout/Shell";
 import { getAllBlogs } from "@/lib/blog";
 import { cases, industries, pageMeta, services } from "@/lib/pages";
 
-export const metadata = pageMeta("/site-map", "Site map", "Every page on abids.tech.");
+export const metadata = pageMeta("/site-map", "Site map", "Every page on abids.tech: work, services, industries and developer articles by Abid Shaikh, full stack developer in Thane, India.");
 
 export default function SiteMap() {
   const groups = {
@@ -17,6 +19,7 @@ export default function SiteMap() {
 
   return (
     <Shell>
+      <JsonLd data={pageSchema("/site-map", "Site map")} />
       <section className="sitemap">
         <h1>Site map</h1>
         <div>

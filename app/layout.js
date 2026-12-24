@@ -1,5 +1,7 @@
 import { Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/shared/ThemeProvider";
+import JsonLd from "@/components/shared/JsonLd";
+import { siteGraph } from "@/lib/schema";
 import "./globals.css";
 
 // the display and text fonts load in components/layout/Shell.jsx; this one is for code in blog posts
@@ -19,9 +21,6 @@ export const metadata = {
   // keywords intentionally omitted — Google ignores this tag; it's legacy bloat
   authors: [{ name: "Abid Shaikh", url: "https://github.com/Abid-sh84" }],
   creator: "Abid Shaikh",
-  alternates: {
-    canonical: SITE_URL,
-  },
   icons: {
     icon: "/icon-96.png",
     shortcut: "/icon-96.png",
@@ -30,7 +29,6 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: SITE_URL,
     title: "Abid Shaikh — Full Stack Developer",
     description:
       "Full Stack Developer specializing in MERN stack, AI integration, and production-ready web applications.",
@@ -67,51 +65,9 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <head>
-        <meta name="google-site-verification" content="CyYTp5fhSZXsYxieb5SH-4WDADdzZtSmdF8A8-Hj05k" />
         {/* llms.txt — LLM-readable site summary for AI agents and crawlers */}
         <link rel="help" type="text/plain" href="/llms.txt" />
-        {/* JSON-LD Structured Data — Person schema for Google rich results */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Abid Shaikh",
-              url: SITE_URL,
-              image: `${SITE_URL}/abid-img.png`,
-              jobTitle: "Full Stack Developer",
-              description:
-                "Full Stack Developer specializing in MERN stack, AI integration, and production-ready web applications.",
-              email: "muhammadabid9326@gmail.com",
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: "Thane",
-                addressCountry: "IN",
-              },
-              sameAs: [
-                "https://github.com/Abid-sh84",
-                "https://www.linkedin.com/in/shkabid40/",
-                "https://x.com/shkabid40",
-              ],
-              knowsAbout: [
-                "JavaScript",
-                "React.js",
-                "Next.js",
-                "Node.js",
-                "MongoDB",
-                "Express.js",
-                "REST APIs",
-                "AI Integration",
-                "Full Stack Development",
-              ],
-              alumniOf: {
-                "@type": "CollegeOrUniversity",
-                name: "Mumbai University",
-              },
-            }),
-          }}
-        />
+        <JsonLd data={siteGraph} />
       </head>
       <body className="min-h-screen antialiased">
         <ThemeProvider

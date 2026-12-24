@@ -1,3 +1,5 @@
+import JsonLd from "@/components/shared/JsonLd";
+import { pageSchema, PERSON_ID } from "@/lib/schema";
 import Image from "next/image";
 import Shell from "@/components/layout/Shell";
 import Reveal from "@/components/shared/Reveal";
@@ -9,7 +11,7 @@ import { education, experience, personalInfo, projects, socialLinks } from "@/li
 import { pageMeta, principles } from "@/lib/pages";
 import { contact, hero } from "@/lib/site";
 
-export const metadata = pageMeta("/about", "About", "Abid Shaikh, full stack developer based in Thane, India.");
+export const metadata = pageMeta("/about", "About", "About Abid Shaikh, a full stack developer in Thane, India: experience, education, toolkit and how I build MERN and AI-powered web products.");
 
 export default function About() {
   const school = education[0];
@@ -25,6 +27,7 @@ export default function About() {
 
   return (
     <Shell>
+      <JsonLd data={pageSchema("/about", "About", { type: "ProfilePage", mainEntity: { "@id": PERSON_ID } })} />
       <header className="ab-hero">
         <div>
           <p className="label">About me · {personalInfo.name}</p>

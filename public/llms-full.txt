@@ -17,7 +17,7 @@ Outside of coding, I'm constantly learning — whether that's exploring new tech
 ### Quick Facts
 
 - Education: BSc Computer Science, Mumbai University — Graduated with 8.63 GPA
-- Experience: Backend Developer Intern at Zidio Development
+- Experience: Full Stack Developer at Dev Group Companies (Sep 2026 – Present); Backend Developer Intern at Zidio Development
 - Focus: MERN stack, REST APIs, real-time communication, AI integration
 - Contact: muhammadabid9326@gmail.com
 - Location: Thane, India (IST, UTC+5:30)
@@ -73,6 +73,11 @@ Gemini AI, Claude (Anthropic), Prompt Engineering, VS Code, Postman, Git, GitHub
 ---
 
 ## Work Experience
+
+### Full Stack Developer — Dev Group Companies
+
+- Duration: Sep 2026 – Present
+- Type: Full-time
 
 ### Backend Developer Intern — Zidio Development
 - Duration: Mar 2025 – Apr 2025

@@ -369,3 +369,8 @@ html:has(.studio) { position: relative; }
   .studio .hero .logos { margin-top: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-frame, .art-spark { animation: none; } }
+
+/* hero headline: big, small, biggest, in the same ink and taupe as "My toolkit" */
+.studio .hero h1 .mask { padding-bottom: .2em; margin-bottom: -.2em; } /* room for g, p and y */
+.studio .hero h1 .mask:nth-child(2) { font-size: .7em; color: var(--taupe); line-height: 1; letter-spacing: -0.025em; }
+.studio .hero h1 .mask:nth-child(3) { font-size: 1.12em; }

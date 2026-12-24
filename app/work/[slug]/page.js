@@ -1,3 +1,5 @@
+import JsonLd from "@/components/shared/JsonLd";
+import { pageSchema, PERSON_ID } from "@/lib/schema";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -5,7 +7,7 @@ import Shell from "@/components/layout/Shell";
 import Reveal from "@/components/shared/Reveal";
 import Tabs from "@/components/pages/Tabs";
 import { Faq } from "@/components/shared/parts";
-import { cases, pageMeta } from "@/lib/pages";
+import { cases, pageMeta, SITE_URL } from "@/lib/pages";
 import { contact } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -28,6 +30,7 @@ export default async function CaseStudy({ params }) {
 
   return (
     <Shell>
+      <JsonLd data={pageSchema(`/work/${item.slug}`, item.title, { parents: [["Work", "/works"]], mainEntity: { "@type": "CreativeWork", name: item.title, description: item.tagline, url: item.liveUrl, image: `${SITE_URL}${item.gallery[0]}`, keywords: item.technologies.join(", "), creator: { "@id": PERSON_ID } } })} />
       <header className="case-hero" data-tone="dark">
         <h1>{item.title}</h1>
         <dl>

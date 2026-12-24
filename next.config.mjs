@@ -13,6 +13,23 @@ const nextConfig = {
 
   
 
+  poweredByHeader: false,
+
+  // Basic security headers on every response.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
+  },
+
   // Enforce www as the canonical domain.
   // Redirects non-www → www so all canonical URLs, sitemap entries,
   // and OG tags consistently point to the same host Google has indexed.

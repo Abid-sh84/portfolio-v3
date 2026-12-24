@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "framer-motion";
-import { Briefcase, FileText, House, Layers, Mail, Phone, Smile } from "lucide-react";
+import { Briefcase, FileText, House, Mail, Phone, Smile, Tag } from "lucide-react";
 import { contact } from "@/lib/site";
 import AskBar from "./AskBar";
 
@@ -13,7 +13,7 @@ const nav = [
   ["Home", "/", House],
   ["About", "/about", Smile],
   ["Work", "/works", Briefcase],
-  ["Services", "/services/web-apps", Layers],
+  ["Pricing", "/pricing", Tag],
   ["Blog", "/blog", FileText],
   ["Contact", "/contact", Mail],
 ];

@@ -44,7 +44,7 @@ references/          Design recordings, kept local (.mov files are git-ignored)
 
 The CSS class names are older than the component names, so use this table to match them.
 
-`WorkRing.jsx` (the "See more work" ring, content `ring`) is still used on the service and industry pages.
+`WorkRing.jsx` (the "See more work" ring, content `ring`) is not used on any page now; it is kept in case you want it back.
 
 ## Routes
 
