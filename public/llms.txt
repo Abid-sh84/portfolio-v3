@@ -27,6 +27,7 @@ Abid Shaikh is a Full Stack Developer with hands-on experience across frontend, 
 
 ## Blog Posts
 
+- [Background Job Queue in Node.js with BullMQ and Redis](https://www.abids.tech/blog/background-job-queue-nodejs-bullmq): Why slow tasks such as email and invoices should leave the API request, with BullMQ code, retries, idempotency, monitoring and worker scaling.
 - [How to Secure Your Linux VPS: A Developer's Checklist](https://www.abids.tech/blog/how-to-secure-linux-vps): The exact security hardening checklist run on an Ubuntu VPS after deployment — SSH keys, disabling root login, UFW firewall, Fail2Ban, automatic updates, port auditing, and .env file permissions.
 - [How to Deploy a MERN Stack App on VPS with Nginx, PM2 and SSL](https://www.abids.tech/blog/how-to-deploy-mern-stack-app-on-vps): A real deployment journey documenting every phase of deploying a MERN app on an Ubuntu VPS with Nginx reverse proxy, PM2, Let's Encrypt SSL, WebSockets, and Firebase push notifications.
 - [Is Vibe Coding the Future of Software Development?](https://www.abids.tech/blog/is-vibe-coding-the-future-of-software-development): Exploring what Vibe Coding is, its real benefits and risks, whether AI can replace traditional software engineers, and how smart developers use AI tools today.

@@ -1,0 +1,215 @@
+---
+title: "Background Job Queues: Why Your API Is Fast but Your Application Is Still Slow"
+seoTitle: "Background Job Queue in Node.js with BullMQ and Redis"
+seoDescription: "Move emails, notifications and invoices out of your API with a background job queue. Node.js code with BullMQ and Redis, retries, scaling and a demo."
+description: "A user places a food order and waits while your API sends a notification, an email and an invoice. Here is how a job queue fixes that, and what to watch once it does."
+date: "2026-12-25"
+lastModified: "2026-12-25"
+author: "Abid Shaikh"
+category: "Backend & System Design"
+tags: ["job-queue", "bullmq", "redis", "nodejs", "background-jobs", "system-design", "backend"]
+coverImage: "/job-queue-cover-v4.jpg"
+featured: true
+---
+
+> **Short answer:** A background job queue lets your API save the important data, put the slow tasks in a queue and reply at once. Separate worker processes pick up those tasks and run them. In Node.js, BullMQ with Redis is a common way to do this.
+
+## The Scenario: One Food Order, Four Jobs
+
+A user taps **Place order**. Your backend has to:
+
+1. Save the order
+2. Send a push notification
+3. Send a confirmation email
+4. Generate an invoice
+
+Only the first one has to happen before you answer the user. But if the API does all four, one after another, the user watches a spinner until the slowest email server and the invoice generator are done.
+
+```javascript
+app.post("/orders", async (req, res) => {
+  const order = await saveOrder(req.body);
+  await sendNotification(order); // the user waits for this
+  await sendEmail(order);        // and this
+  await generateInvoice(order);  // and this
+  res.status(201).json(order);
+});
+```
+
+There is a second problem. If the email provider is down, this request fails, even though the order is already saved. The user may tap the button again and order twice.
+
+## What Is a Background Job Queue?
+
+It is a waiting line for work. The part that creates the work is the **producer** (your API). The part that does it is the **worker**. The queue sits between them and holds each task until a worker is free.
+
+```text
+User --> API --> save order --> reply to user
+                     |
+                     +--> [ queue: notification | email | invoice ]
+                                        |
+                              worker   worker   worker
+```
+
+## Build It in Node.js with BullMQ and Redis
+
+[BullMQ](https://docs.bullmq.io) is a queue library that stores its jobs in Redis. Install it with `npm install bullmq ioredis`.
+
+### The API: Save, Enqueue, Reply
+
+```javascript
+import express from "express";
+import { Queue } from "bullmq";
+
+const connection = { host: process.env.REDIS_HOST, port: 6379 };
+const orders = new Queue("orders", {
+  connection,
+  defaultJobOptions: {
+    attempts: 3,
+    backoff: { type: "exponential", delay: 1000 },
+    removeOnComplete: { age: 3600, count: 1000 },
+    removeOnFail: { age: 24 * 3600 },
+  },
+});
+
+const app = express();
+app.use(express.json());
+
+app.post("/orders", async (req, res) => {
+  const order = await saveOrder(req.body);
+
+  await orders.addBulk(
+    ["notification", "email", "invoice"].map((name) => ({
+      name,
+      data: { orderId: order.id },
+      opts: { jobId: `${name}-${order.id}` }, // the same job is not added twice
+    }))
+  );
+
+  res.status(201).json(order);
+});
+```
+
+Put only the `orderId` in the job, not the whole order. The worker reads the latest data when it runs. BullMQ does not allow `:` in a custom job id, which is why the id uses a hyphen.
+
+### The Worker: Do the Slow Work
+
+This runs as its own process, for example `node worker.js`:
+
+```javascript
+import { Worker } from "bullmq";
+import IORedis from "ioredis";
+
+const connection = new IORedis({
+  host: process.env.REDIS_HOST,
+  maxRetriesPerRequest: null, // workers require this
+});
+
+const handlers = {
+  notification: sendNotification,
+  email: sendEmail,
+  invoice: generateInvoice,
+};
+
+const worker = new Worker(
+  "orders",
+  async (job) => {
+    const order = await findOrder(job.data.orderId);
+    await handlers[job.name](order);
+  },
+  { connection, concurrency: 10 }
+);
+
+worker.on("failed", (job, error) => console.error(job?.name, job?.id, error.message));
+process.on("SIGTERM", () => worker.close()); // finish current jobs before stopping
+```
+
+`saveOrder`, `findOrder` and the three send functions are your own code.
+
+A worker has to stay running. A serverless function that stops after the response cannot be a BullMQ worker, so run it on a VPS with PM2 or on a service that supports long-running processes. My [MERN VPS deployment guide](/blog/how-to-deploy-mern-stack-app-on-vps) covers the PM2 setup.
+
+## What a Queue Changes: A Demo
+
+I wrote a small script with timed stand-ins: saving takes 40 ms, the notification 200 ms, the email 600 ms and the invoice 900 ms. It is a **simulation**, so read the numbers as a comparison.
+
+| Where the work runs | API response time |
+|---|---|
+| Inside the request | 1,744 ms |
+| In a queue | 47 ms |
+
+The work does not get faster. The user just stops waiting for it.
+
+## The Catch: Your Queue Can Fall Behind
+
+A fast API can hide a slow application. Suppose 10 orders arrive every second, which means 30 jobs a second, and each worker runs 10 jobs at once. After one minute:
+
+| Workers | Jobs added | Jobs done | Still pending |
+|---|---|---|---|
+| 1 | 1,800 | 1,054 | 746 |
+| 2 | 1,800 | 1,786 | 14 |
+| 4 | 1,800 | 1,786 | 14 |
+
+With one worker the API still replies quickly, but emails arrive later and later. With two, only the jobs that just arrived are pending. Going to four changes nothing, because there is no more work to take.
+
+You can [open the demo script](/job-queue-demo.mjs) and run it with `node job-queue-demo.mjs`. It needs no packages and no Redis.
+
+## Monitor the Queue, Then Scale Workers
+
+Check the counts regularly:
+
+```javascript
+const counts = await orders.getJobCounts("wait", "active", "failed");
+console.log(counts); // { wait: 0, active: 3, failed: 0 }
+```
+
+- **`wait` keeps rising:** jobs arrive faster than you process them. Add workers or raise `concurrency`.
+- **`failed` is rising:** something is broken, such as the email provider. More workers will not help.
+- **Also track the age of the oldest waiting job.** It tells you how late users are getting their email.
+
+Raising `concurrency` helps with tasks that mostly wait on a network. For heavy CPU work, such as large PDF files, add more worker processes instead.
+
+## Three Things to Get Right in Production
+
+**1. A job can run more than once.** If a worker crashes halfway, BullMQ gives the job to another worker. So make each handler safe to repeat:
+
+```javascript
+async function sendEmail(order) {
+  if (order.emailSentAt) return; // already sent
+  await mailer.send(order);
+  await markEmailSent(order.id);
+}
+```
+
+This still has a tiny gap between sending and marking. If your email or payment provider supports idempotency keys, use one.
+
+**2. Saving and enqueuing can fail separately.** If the order is saved but Redis is unreachable, the jobs are lost. For jobs you cannot lose, store them in the same database transaction as the order and move them to the queue afterwards. This is the **outbox pattern**.
+
+**3. Configure Redis for a queue.** BullMQ recommends the `noeviction` memory policy, so Redis never silently deletes jobs. See [going to production](https://docs.bullmq.io/guide/going-to-production).
+
+## When Not to Use a Queue
+
+Do not queue something the user needs in the response, such as whether the payment succeeded. A queue also adds Redis and a worker to run. For a small app with one quick task, it may not be worth it yet.
+
+## Frequently Asked Questions
+
+### What is a background job queue?
+
+It is a list of tasks that a server saves now and runs later in a separate worker process, so the user does not wait for them.
+
+### Why use BullMQ with Redis in Node.js?
+
+BullMQ gives you retries, backoff, delayed jobs and concurrency, and stores the jobs in Redis so they survive a restart of your API.
+
+### What happens if a job fails?
+
+With the attempts option BullMQ runs it again, after a delay if you set a backoff. When all attempts are used, the job is marked as failed so you can inspect it.
+
+### How many workers do I need?
+
+Enough to process jobs faster than they arrive. Watch the waiting count: if it keeps rising, add capacity.
+
+### Is a queue the same as making a function async?
+
+No. Calling a function without await keeps the work in the same process, with no retry, and it is lost if the server restarts. A queue stores the job outside your API.
+
+## Key Takeaway
+
+**A fast API does not always mean a fast application.** Reply as soon as the important data is safe, let workers do the rest, and watch the queue so it never falls quietly behind.
