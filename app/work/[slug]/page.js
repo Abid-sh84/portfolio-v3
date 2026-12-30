@@ -16,7 +16,7 @@ export const generateStaticParams = () => cases.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const item = cases.find((c) => c.slug === slug);
-  return item ? pageMeta(`/work/${slug}`, item.title, item.tagline) : {};
+  return item ? pageMeta(`/work/${slug}`, `${item.title} case study`, `${item.tagline} Built by Abid Shaikh with ${item.technologies.slice(0, 4).join(", ")}.`) : {};
 }
 
 const sections = [["overview", "Overview"], ["challenge", "Challenge"], ["approach", "Approach"], ["deliverable", "Deliverable"], ["result", "Result"]];
@@ -89,11 +89,13 @@ export default async function CaseStudy({ params }) {
 
       <section id="result" className="case-block prose">
         <p className="label">Result</p>
-        <h2>{item.status === "Deployed" ? "Live and usable today." : "In active development."}</h2>
+        <h2>{!item.liveUrl ? "Built end to end." : item.status === "Deployed" ? "Live and usable today." : "In active development."}</h2>
         <p>
-          {item.status === "Deployed"
-            ? "The product is deployed and you can try it from the link above."
-            : "The current build is online while I keep working on it."}
+          {!item.liveUrl
+            ? "The live demo is offline right now."
+            : item.status === "Deployed"
+              ? "The product is deployed and you can try it from the link above."
+              : "The current build is online while I keep working on it."}
         </p>
       </section>
 
@@ -101,7 +103,7 @@ export default async function CaseStudy({ params }) {
         items={[
           [`What is ${item.title}?`, item.tagline],
           ["What did you build?", `${item.services.join(", ")}.`],
-          ["Is it live?", item.status === "Deployed" ? "Yes." : "It is online and still in development."],
+          ["Is it live?", !item.liveUrl ? "Not right now. The demo is offline." : item.status === "Deployed" ? "Yes." : "It is online and still in development."],
         ]}
       />
 

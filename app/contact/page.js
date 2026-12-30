@@ -5,7 +5,7 @@ import ContactForm from "@/components/pages/ContactForm";
 import { pageMeta } from "@/lib/pages";
 import { contact, quote } from "@/lib/site";
 
-export const metadata = pageMeta("/contact", "Contact", "Contact Abid Shaikh, a full stack developer in Thane, India. Send the details of your web app, real-time feature or AI integration project.");
+export const metadata = pageMeta("/contact", "Contact for web projects", "Contact Abid Shaikh, a full stack developer in Thane, India. Send the details of your web app, real-time feature or AI integration project.");
 
 export default function Contact() {
   return (

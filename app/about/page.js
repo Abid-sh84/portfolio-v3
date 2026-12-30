@@ -11,7 +11,7 @@ import { education, experience, personalInfo, projects, socialLinks } from "@/li
 import { pageMeta, principles } from "@/lib/pages";
 import { contact, hero } from "@/lib/site";
 
-export const metadata = pageMeta("/about", "About", "About Abid Shaikh, a full stack developer in Thane, India: experience, education, toolkit and how I build web and AI-powered products.");
+export const metadata = pageMeta("/about", "About, Full Stack Developer in Thane", "About Abid Shaikh, a full stack developer in Thane, India: experience, education, toolkit and how I build web and AI-powered products.");
 
 export default function About() {
   const school = education[0];

@@ -8,7 +8,7 @@ import { Faq } from "@/components/shared/parts";
 import { pageMeta } from "@/lib/pages";
 import { contact } from "@/lib/site";
 
-export const metadata = pageMeta("/pricing", "Pricing", "Two ways to work with Abid Shaikh: one scoped project with a price agreed up front, or ongoing monthly development with flexible priorities.");
+export const metadata = pageMeta("/pricing", "Web development pricing", "Two ways to work with Abid Shaikh: one scoped project with a price agreed up front, or ongoing monthly development with flexible priorities.");
 
 // No figures here on purpose: add your own when you have decided them.
 const plans = [
