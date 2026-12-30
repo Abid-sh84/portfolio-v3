@@ -17,9 +17,8 @@
  */
 
 import { getAllBlogs } from "@/lib/blog";
-import { cases, industries, services } from "@/lib/pages";
+import { cases, industries, services, SITE_URL } from "@/lib/pages";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.abids.tech";
 
 export default function sitemap() {
   // ── Dynamically load all published blog posts ──────────────────────────

@@ -27,7 +27,7 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", fontSize: 72, lineHeight: 1.15 }}>
           {hero.lines.map((line) => <div key={line}>{line}</div>)}
         </div>
-        <div style={{ fontSize: 28, color: "#8F8F98" }}>abids.tech</div>
+        <div style={{ fontSize: 28, color: "#8F8F98" }}>abidshaikh.dev</div>
       </div>
     ),
     size

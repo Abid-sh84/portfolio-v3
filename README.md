@@ -2,7 +2,7 @@
 
 A full-stack developer portfolio showcasing projects, skills, and technical insights. Built with React, Next.js, Tailwind CSS, and Framer Motion for a responsive dark-themed user experience.
 
-**Live Site:** [abids.tech](https://abids.tech)
+**Live Site:** [abidshaikh.dev](https://abidshaikh.dev)
 
 ## Quick Start
 
@@ -87,4 +87,4 @@ This project is open source and available under the MIT License.
 
 ## Contact
 
-For inquiries or questions, visit [abids.tech](https://abids.tech) or reach out through GitHub.
+For inquiries or questions, visit [abidshaikh.dev](https://abidshaikh.dev) or reach out through GitHub.

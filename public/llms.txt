@@ -22,21 +22,21 @@ Abid Shaikh is a Full Stack Developer with hands-on experience across frontend, 
 
 ## Featured Projects
 
-- [QuickBite](https://quickbite.abids.tech/): Full-stack food ordering platform with multi-step seller onboarding, real-time order notifications via Socket.IO + FCM, Razorpay payments, and a React dashboard with revenue/order charts. Stack: React.js, Node.js, Express.js, MongoDB, Socket.IO, Razorpay, FCM.
+- QuickBite: Full-stack food ordering platform with multi-step seller onboarding, real-time order notifications via Socket.IO + FCM, Razorpay payments, and a React dashboard with revenue/order charts. Stack: React.js, Node.js, Express.js, MongoDB, Socket.IO, Razorpay, FCM.
 - [EduPrompt AI](https://edprompt.vercel.app/): AI-powered study platform that ingests PDFs, generates contextual questions using Gemini AI + Pinecone vector search, and conducts live viva exams with eye/lip attention tracking. Stack: React.js, Node.js, Express.js, MongoDB, Clerk, Gemini AI, Pinecone, Vite.
 
 ## Blog Posts
 
-- [Background Job Queue in Node.js with BullMQ and Redis](https://www.abids.tech/blog/background-job-queue-nodejs-bullmq): Why slow tasks such as email and invoices should leave the API request, with BullMQ code, retries, idempotency, monitoring and worker scaling.
-- [How to Secure Your Linux VPS: A Developer's Checklist](https://www.abids.tech/blog/how-to-secure-linux-vps): The exact security hardening checklist run on an Ubuntu VPS after deployment — SSH keys, disabling root login, UFW firewall, Fail2Ban, automatic updates, port auditing, and .env file permissions.
-- [How to Deploy a MERN Stack App on VPS with Nginx, PM2 and SSL](https://www.abids.tech/blog/how-to-deploy-mern-stack-app-on-vps): A real deployment journey documenting every phase of deploying a MERN app on an Ubuntu VPS with Nginx reverse proxy, PM2, Let's Encrypt SSL, WebSockets, and Firebase push notifications.
-- [Is Vibe Coding the Future of Software Development?](https://www.abids.tech/blog/is-vibe-coding-the-future-of-software-development): Exploring what Vibe Coding is, its real benefits and risks, whether AI can replace traditional software engineers, and how smart developers use AI tools today.
-- [AI Indexing Explained: How Search Engines Index Your Content in 2026](https://www.abids.tech/blog/ai-indexing-explained): Deep dive into modern AI-powered indexing — vector embeddings, semantic search, transformer models, HNSW, RAG, and what it means for content creators.
-- [Technical SEO for Developers: A Complete Guide](https://www.abids.tech/blog/technical-seo-for-developers): Master Technical SEO as a developer — Core Web Vitals, structured data, canonical URLs, sitemap generation, metadata best practices, and everything Google needs to understand your site.
+- [Background Job Queue in Node.js with BullMQ and Redis](https://abidshaikh.dev/blog/background-job-queue-nodejs-bullmq): Why slow tasks such as email and invoices should leave the API request, with BullMQ code, retries, idempotency, monitoring and worker scaling.
+- [How to Secure Your Linux VPS: A Developer's Checklist](https://abidshaikh.dev/blog/how-to-secure-linux-vps): The exact security hardening checklist run on an Ubuntu VPS after deployment — SSH keys, disabling root login, UFW firewall, Fail2Ban, automatic updates, port auditing, and .env file permissions.
+- [How to Deploy a MERN Stack App on VPS with Nginx, PM2 and SSL](https://abidshaikh.dev/blog/how-to-deploy-mern-stack-app-on-vps): A real deployment journey documenting every phase of deploying a MERN app on an Ubuntu VPS with Nginx reverse proxy, PM2, Let's Encrypt SSL, WebSockets, and Firebase push notifications.
+- [Is Vibe Coding the Future of Software Development?](https://abidshaikh.dev/blog/is-vibe-coding-the-future-of-software-development): Exploring what Vibe Coding is, its real benefits and risks, whether AI can replace traditional software engineers, and how smart developers use AI tools today.
+- [AI Indexing Explained: How Search Engines Index Your Content in 2026](https://abidshaikh.dev/blog/ai-indexing-explained): Deep dive into modern AI-powered indexing — vector embeddings, semantic search, transformer models, HNSW, RAG, and what it means for content creators.
+- [Technical SEO for Developers: A Complete Guide](https://abidshaikh.dev/blog/technical-seo-for-developers): Master Technical SEO as a developer — Core Web Vitals, structured data, canonical URLs, sitemap generation, metadata best practices, and everything Google needs to understand your site.
 
 ## Connect
 
-- Website: https://www.abids.tech
+- Website: https://abidshaikh.dev
 - GitHub: https://github.com/Abid-sh84
 - LinkedIn: https://www.linkedin.com/in/shkabid40/
 - X (Twitter): https://x.com/shkabid40
@@ -44,4 +44,4 @@ Abid Shaikh is a Full Stack Developer with hands-on experience across frontend, 
 
 ## Optional
 
-- Full content version: https://www.abids.tech/llms-full.txt
+- Full content version: https://abidshaikh.dev/llms-full.txt

@@ -49,7 +49,6 @@ Gemini AI, Claude (Anthropic), Prompt Engineering, VS Code, Postman, Git, GitHub
 ### QuickBite — Food Ordering + Seller Dashboard
 - Status: In Development
 - Stack: MERN + Socket.IO + Razorpay
-- Live: https://quickbite.abids.tech/
 - Description: A full-stack food ordering platform with multi-step seller onboarding, real-time order notifications, and a comprehensive admin dashboard. Built to handle complex business workflows with scalable architecture.
 - Key Features:
   - Multi-step seller onboarding (registration, email OTP, restaurant/owner/docs) with admin approval flow, backed by Seller/SellerSettings models
@@ -106,7 +105,7 @@ Gemini AI, Claude (Anthropic), Prompt Engineering, VS Code, Postman, Git, GitHub
 ## Blog Posts
 
 ### How to Secure Your Linux VPS: A Developer's Checklist — Everything I Wish I Knew
-- URL: https://www.abids.tech/blog/how-to-secure-linux-vps
+- URL: https://abidshaikh.dev/blog/how-to-secure-linux-vps
 - Published: August 1, 2026 | Last Modified: August 1, 2026
 - Category: DevOps & Deployment
 - Tags: vps-security, linux, ssh, nginx, devops, ubuntu-server, fail2ban, ufw, ssh-keys, server-hardening
@@ -114,7 +113,7 @@ Gemini AI, Claude (Anthropic), Prompt Engineering, VS Code, Postman, Git, GitHub
 The exact security hardening checklist run on an Ubuntu 24.04 VPS after discovering hundreds of brute-force SSH login attempts in the auth logs. Covers 9 steps: creating a non-root user with sudo, SSH key authentication (ed25519) with password auth disabled, changing the default SSH port (port 22 obfuscation), UFW firewall setup with default deny incoming, Fail2Ban installation and configuration (3 retries, 1-hour ban, 10-minute window), enabling automatic security updates via unattended-upgrades, auditing open ports with ss -tlnp, locking .env file permissions to 600, and optional SSH login notifications. Concludes with a complete security state summary and three core lessons: deployment and security are separate steps, SSH keys eliminate an entire attack class, and the principle of least exposure.
 
 ### How to Deploy a MERN Stack App on VPS with Nginx, PM2 and SSL — Everything I Learned
-- URL: https://www.abids.tech/blog/how-to-deploy-mern-stack-app-on-vps
+- URL: https://abidshaikh.dev/blog/how-to-deploy-mern-stack-app-on-vps
 - Published: June 16, 2026 | Last Modified: June 21, 2026
 - Category: DevOps & Deployment
 - Tags: vps-deployment, mern-stack, nginx, pm2, ssl-certificate, lets-encrypt, websockets, firebase-cloud-messaging, ubuntu-server, devops, reverse-proxy, deployment-guide
@@ -122,7 +121,7 @@ The exact security hardening checklist run on an Ubuntu 24.04 VPS after discover
 A real, honest deployment journey — from localhost to production. Covers every phase of deploying QuickBite (a full-stack food delivery app) on an Ubuntu VPS with Nginx reverse proxy, PM2 process manager, Let's Encrypt SSL, WebSocket (Socket.IO) configuration, and Firebase Cloud Messaging push notifications. Documents 13 phases including: private repo SSH key setup, understanding reverse proxies, frontend build process, SSL with Certbot, DNS debugging, UFW firewall configuration, browser cache issues, WebSocket/REST coexistence, FCM service workers, Nginx configuration management, and production build debugging. Includes five key lessons about deployment as a separate skill from development.
 
 ### Is Vibe Coding the Future of Software Development? A Developer's Perspective
-- URL: https://www.abids.tech/blog/is-vibe-coding-the-future-of-software-development
+- URL: https://abidshaikh.dev/blog/is-vibe-coding-the-future-of-software-development
 - Published: May 30, 2026 | Last Modified: May 30, 2026
 - Category: AI & Development
 - Tags: vibe-coding, ai-coding-tools, future-of-software-development, ai-programming, developer-productivity, github-copilot, cursor-ai, chatgpt, software-engineering
@@ -130,7 +129,7 @@ A real, honest deployment journey — from localhost to production. Covers every
 Exploration of Vibe Coding — the practice of using AI to generate code from natural language descriptions. Coined by Andrej Karpathy in early 2025. Covers tools (ChatGPT, Claude, GitHub Copilot, Cursor AI), benefits (55% faster task completion per GitHub's research), hidden risks (security vulnerabilities, debugging difficulty, over-reliance, code quality), impact by developer level (junior, mid, senior), what AI still can't do (product thinking, business context, system design, stakeholder communication), and predictions through 2030. Concludes that AI is reshaping software engineering rather than replacing engineers.
 
 ### AI Indexing Explained: How Search Engines Index Your Content in 2026
-- URL: https://www.abids.tech/blog/ai-indexing-explained
+- URL: https://abidshaikh.dev/blog/ai-indexing-explained
 - Published: May 13, 2026 | Last Modified: May 29, 2026
 - Category: AI & Search
 - Tags: ai-indexing, vector-search, semantic-search, machine-learning, search-engines, embeddings
@@ -138,18 +137,18 @@ Exploration of Vibe Coding — the practice of using AI to generate code from na
 Deep dive into modern AI-powered indexing systems. Explains the paradigm shift from BM25 keyword matching to semantic understanding via transformer models. Covers vector embeddings (384–1024 dimensional), the full indexing pipeline (discovery, preprocessing, semantic encoding, storage), HNSW/IVF data structures for O(log n) nearest-neighbor search, query-time cosine similarity ranking, Retrieval Augmented Generation (RAG), real-world performance numbers (200ms latency, 8.5B indexed pages), content optimization strategies for 2026, and a practical semantic search implementation using Ollama and LangChain.
 
 ### Technical SEO for Developers: A Complete Guide
-- URL: https://www.abids.tech/blog/technical-seo-for-developers
+- URL: https://abidshaikh.dev/blog/technical-seo-for-developers
 - Published: May 6, 2026 | Last Modified: May 29, 2026
 - Category: SEO
 - Tags: technical-seo, nextjs, web-performance, structured-data, google
 
-Comprehensive guide to Technical SEO from a developer's perspective. Covers the Crawl → Index → Rank pipeline, robots.txt configuration, dynamic sitemap.xml generation, canonical URLs, Next.js generateMetadata for per-page metadata, JSON-LD structured data (Person, BlogPosting, BreadcrumbList schemas), Core Web Vitals (LCP, INP, CLS) with code fixes, Open Graph social sharing optimization, static generation for SEO performance, URL structure best practices, keyword strategy for developer blogs, and the full SEO tech stack used on abids.tech.
+Comprehensive guide to Technical SEO from a developer's perspective. Covers the Crawl → Index → Rank pipeline, robots.txt configuration, dynamic sitemap.xml generation, canonical URLs, Next.js generateMetadata for per-page metadata, JSON-LD structured data (Person, BlogPosting, BreadcrumbList schemas), Core Web Vitals (LCP, INP, CLS) with code fixes, Open Graph social sharing optimization, static generation for SEO performance, URL structure best practices, keyword strategy for developer blogs, and the full SEO tech stack used on abidshaikh.dev.
 
 ---
 
 ## Connect
 
-- Website: https://www.abids.tech
+- Website: https://abidshaikh.dev
 - GitHub: https://github.com/Abid-sh84
 - LinkedIn: https://www.linkedin.com/in/shkabid40/
 - X (Twitter): https://x.com/shkabid40
@@ -165,6 +164,6 @@ Comprehensive guide to Technical SEO from a developer's perspective. Covers the 
 - Fonts: Inter, JetBrains Mono, Press Start 2P
 - Theme: Dark mode default with theme provider
 - Hosting: Vercel
-- Domain: www.abids.tech
+- Domain: abidshaikh.dev
 - SEO: Dynamic sitemap, robots.txt, JSON-LD (Person schema), per-page metadata, Open Graph tags, Core Web Vitals optimized
-- Canonical: www.abids.tech (non-www redirects to www via 308)
+- Canonical: https://abidshaikh.dev (non-www)
