@@ -40,12 +40,9 @@ export const metadata = {
     description: "Full Stack Developer | Web Apps | AI Integration",
     creator: "@shkabid40",
   },
+  // no "index" here: pages are indexable by default, and the 404 page must only say noindex
   robots: {
-    index: true,
-    follow: true,
     googleBot: {
-      index: true,
-      follow: true,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
