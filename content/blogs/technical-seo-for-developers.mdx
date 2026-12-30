@@ -49,7 +49,7 @@ The `robots.txt` file is the first thing Googlebot reads. In Next.js App Router,
 export default function robots() {
   return {
     rules: [{ userAgent: "*", allow: "/" }],
-    sitemap: "https://abids.tech/sitemap.xml",
+    sitemap: "https://abidshaikh.dev/sitemap.xml",
   };
 }
 ```
@@ -64,7 +64,7 @@ A sitemap tells Google every URL on your site. In Next.js, make it dynamic so ne
 // app/sitemap.js
 import { getAllBlogs } from "@/lib/blog";
 
-const SITE_URL = "https://abids.tech";
+const SITE_URL = "https://abidshaikh.dev";
 
 export default function sitemap() {
   const blogs = getAllBlogs();
@@ -93,7 +93,7 @@ Duplicate content confuses Google. Canonical tags tell it which version of a URL
 ```js
 // In generateMetadata()
 alternates: {
-  canonical: `https://abids.tech/blog/${slug}`,
+  canonical: `https://abidshaikh.dev/blog/${slug}`,
 }
 ```
 
@@ -149,7 +149,7 @@ Structured data is how Google understands your content beyond raw text. Implemen
   "author": {
     "@type": "Person",
     "name": "Abid Shaikh",
-    "url": "https://abids.tech"
+    "url": "https://abidshaikh.dev"
   },
   "datePublished": "2026-05-06",
   "keywords": "technical SEO, Next.js, Core Web Vitals"
@@ -165,9 +165,9 @@ Breadcrumbs appear directly in Google search results as rich snippets:
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://abids.tech" },
-    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://abids.tech/blog" },
-    { "@type": "ListItem", "position": 3, "name": "Technical SEO Guide", "item": "https://abids.tech/blog/technical-seo" }
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://abidshaikh.dev" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://abidshaikh.dev/blog" },
+    { "@type": "ListItem", "position": 3, "name": "Technical SEO Guide", "item": "https://abidshaikh.dev/blog/technical-seo" }
   ]
 }
 ```
@@ -213,7 +213,7 @@ When someone shares your blog on Twitter or LinkedIn, the Open Graph tags contro
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Technical SEO for Developers" />
 <meta property="og:description" content="Master Technical SEO..." />
-<meta property="og:image" content="https://abids.tech/og/technical-seo.png" />
+<meta property="og:image" content="https://abidshaikh.dev/og/technical-seo.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 ```

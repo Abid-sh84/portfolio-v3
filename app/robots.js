@@ -11,7 +11,7 @@
  * ambiguity. A single "Allow: /" covers all public pages cleanly.
  */
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.abids.tech";
+import { SITE_URL } from "@/lib/pages";
 
 export default function robots() {
   return {

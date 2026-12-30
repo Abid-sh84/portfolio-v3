@@ -5,7 +5,7 @@ import Shell from "@/components/layout/Shell";
 import { getAllBlogs } from "@/lib/blog";
 import { cases, industries, pageMeta, services } from "@/lib/pages";
 
-export const metadata = pageMeta("/site-map", "Site map", "Every page on abids.tech: work, services, industries and developer articles by Abid Shaikh, full stack developer in Thane, India.");
+export const metadata = pageMeta("/site-map", "Site map", "Every page on abidshaikh.dev: work, services, industries and developer articles by Abid Shaikh, full stack developer in Thane, India.");
 
 export default function SiteMap() {
   const groups = {

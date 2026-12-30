@@ -2,6 +2,7 @@ import { Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/shared/ThemeProvider";
 import JsonLd from "@/components/shared/JsonLd";
 import { siteGraph } from "@/lib/schema";
+import { SITE_URL } from "@/lib/pages";
 import "./globals.css";
 
 // the display and text fonts load in components/layout/Shell.jsx; this one is for code in blog posts
@@ -11,7 +12,6 @@ const geistMono = Geist_Mono({
   preload: false,
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.abids.tech";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
