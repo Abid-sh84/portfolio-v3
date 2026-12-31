@@ -1,19 +1,44 @@
-# Abid Shaikh — Portfolio
+<div align="center">
 
-The source code of [abidshaikh.dev](https://abidshaikh.dev): my portfolio, developer blog and an assistant that answers questions about my work.
+# Abid Shaikh
 
-[![Home page of abidshaikh.dev](docs/preview.jpg)](https://abidshaikh.dev)
+**Full Stack Developer · Thane, India**
 
-## Highlights
+The source code of my portfolio, developer blog and an assistant that answers questions about my work.
 
-- **Scroll-driven home page** with a showreel, a 3D spiral of engineering focus areas and stacked project cards.
-- **Case studies** for each project, plus service and industry pages.
-- **MDX blog** with syntax highlighting, table of contents, related posts and FAQ markup.
-- **Ask anything bar**, powered by Google Gemini and limited to questions about me.
-- **SEO built in:** per-page metadata, canonical URLs, sitemap, robots rules, JSON-LD and `llms.txt`.
-- **Performance and accessibility care:** off-screen animations pause, three.js loads after the page settles, and reduced-motion preferences are respected.
+<a href="https://abidshaikh.dev"><img src="https://img.shields.io/badge/Live_Site-abidshaikh.dev-F97316?style=for-the-badge&logo=vercel&logoColor=white" alt="Live site"></a>
 
-## Tech stack
+<img src="https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16">
+<img src="https://img.shields.io/badge/React-19-087EA4?style=flat-square&logo=react&logoColor=white" alt="React 19">
+<img src="https://img.shields.io/badge/Tailwind_CSS-4-0891B2?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
+<img src="https://img.shields.io/badge/Node.js-20.9+-3C873A?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 20.9 or later">
+
+<br><br>
+
+<a href="https://abidshaikh.dev"><img src="docs/preview.jpg" alt="Home page of abidshaikh.dev" width="100%"></a>
+
+</div>
+
+---
+
+## ✨ Highlights
+
+| | Feature | What it does |
+|:-:|---------|--------------|
+| 🎬 | **Scroll-driven home page** | Showreel, a 3D spiral of engineering focus areas and stacked project cards |
+| 💼 | **Case studies** | A page for each project, plus service and industry pages |
+| 📝 | **MDX blog** | Syntax highlighting, table of contents, related posts and FAQ markup |
+| 🤖 | **Ask anything bar** | Powered by Google Gemini and limited to questions about me |
+| 🔍 | **SEO built in** | Metadata, canonical URLs, sitemap, robots rules, JSON-LD and `llms.txt` |
+| ⚡ | **Performance and accessibility** | Off-screen animations pause, three.js loads late, reduced motion is respected |
+
+## 🛠️ Tech stack
+
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=nextjs,react,tailwind,nodejs,threejs,md,redis,vercel" alt="Next.js, React, Tailwind CSS, Node.js, three.js, Markdown, Redis and Vercel">
+
+</div>
 
 | Area | Tools |
 |------|-------|
@@ -24,7 +49,7 @@ The source code of [abidshaikh.dev](https://abidshaikh.dev): my portfolio, devel
 | Assistant | Google Gemini API, Upstash Redis |
 | Hosting | Vercel |
 
-## Getting started
+## 🚀 Getting started
 
 Requires Node.js 20.9 or later.
 
@@ -37,7 +62,7 @@ npm run dev
 
 Then open [http://localhost:3000](http://localhost:3000).
 
-## Environment variables
+## 🔑 Environment variables
 
 The site runs without any of these. Add them to `.env.local` to enable the related feature.
 
@@ -50,7 +75,7 @@ The site runs without any of these. Add them to `.env.local` to enable the relat
 
 Never commit `.env.local`, and never prefix a secret with `NEXT_PUBLIC_`.
 
-## Scripts
+## 📜 Scripts
 
 | Command | Description |
 |---------|-------------|
@@ -59,7 +84,7 @@ Never commit `.env.local`, and never prefix a secret with `NEXT_PUBLIC_`.
 | `npm start` | Serve the production build |
 | `npm run lint` | Run ESLint |
 
-## Project structure
+## 📁 Project structure
 
 ```
 app/          Routes, sitemap, robots and share image
@@ -72,7 +97,7 @@ public/       Images, video and other static files
 docs/         Architecture notes
 ```
 
-## Editing content
+## ✏️ Editing content
 
 | To change | Edit |
 |-----------|------|
@@ -83,13 +108,17 @@ docs/         Architecture notes
 
 A new `.mdx` file in `content/blogs/` is added to the blog and the sitemap on the next build. See [docs/architecture.md](docs/architecture.md) for how everything fits together.
 
-## Contact
+## 📬 Contact
 
-- Website: [abidshaikh.dev](https://abidshaikh.dev)
-- GitHub: [Abid-sh84](https://github.com/Abid-sh84)
-- LinkedIn: [shkabid40](https://www.linkedin.com/in/shkabid40/)
-- X: [@shkabid40](https://x.com/shkabid40)
+<div align="center">
 
----
+<a href="https://abidshaikh.dev"><img src="https://img.shields.io/badge/Website-abidshaikh.dev-111827?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website"></a>
+<a href="https://github.com/Abid-sh84"><img src="https://img.shields.io/badge/GitHub-Abid--sh84-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
+<a href="https://www.linkedin.com/in/shkabid40/"><img src="https://img.shields.io/badge/LinkedIn-shkabid40-0A66C2?style=for-the-badge" alt="LinkedIn"></a>
+<a href="https://x.com/shkabid40"><img src="https://img.shields.io/badge/X-@shkabid40-000000?style=for-the-badge&logo=x&logoColor=white" alt="X"></a>
+
+<br><br>
 
 © Abid Shaikh. All rights reserved.
+
+</div>
