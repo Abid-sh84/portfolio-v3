@@ -1,90 +1,95 @@
-# Portfolio v3
+# Abid Shaikh — Portfolio
 
-A full-stack developer portfolio showcasing projects, skills, and technical insights. Built with React, Next.js, Tailwind CSS, and Framer Motion for a responsive dark-themed user experience.
+The source code of [abidshaikh.dev](https://abidshaikh.dev): my portfolio, developer blog and an assistant that answers questions about my work.
 
-**Live Site:** [abidshaikh.dev](https://abidshaikh.dev)
+[![Home page of abidshaikh.dev](docs/preview.jpg)](https://abidshaikh.dev)
 
-## Quick Start
+## Highlights
 
-### Prerequisites
-- Node.js 18 or higher
-- npm or yarn
+- **Scroll-driven home page** with a showreel, a 3D spiral of engineering focus areas and stacked project cards.
+- **Case studies** for each project, plus service and industry pages.
+- **MDX blog** with syntax highlighting, table of contents, related posts and FAQ markup.
+- **Ask anything bar**, powered by Google Gemini and limited to questions about me.
+- **SEO built in:** per-page metadata, canonical URLs, sitemap, robots rules, JSON-LD and `llms.txt`.
+- **Performance and accessibility care:** off-screen animations pause, three.js loads after the page settles, and reduced-motion preferences are respected.
 
-### Installation
+## Tech stack
+
+| Area | Tools |
+|------|-------|
+| Framework | Next.js 16 (App Router), React 19 |
+| Styling | Tailwind CSS 4, custom CSS |
+| Motion and 3D | Framer Motion, GSAP, React Three Fiber, three.js |
+| Content | MDX (`next-mdx-remote`), `gray-matter` |
+| Assistant | Google Gemini API, Upstash Redis |
+| Hosting | Vercel |
+
+## Getting started
+
+Requires Node.js 20.9 or later.
 
 ```bash
-# Clone the repository
 git clone https://github.com/Abid-sh84/portfolio-v3.git
 cd portfolio-v3
-
-# Install dependencies
 npm install
-
-# Run development server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the portfolio.
+Then open [http://localhost:3000](http://localhost:3000).
 
-## Build & Deployment
+## Environment variables
 
-```bash
-# Build for production
-npm run build
+The site runs without any of these. Add them to `.env.local` to enable the related feature.
 
-# Start production server
-npm start
-```
+| Variable | Purpose |
+|----------|---------|
+| `GEMINI_API_KEY` | Turns on the Ask anything assistant |
+| `GEMINI_MODEL` | Overrides the default Gemini model |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Saves chats that visitors have agreed to share (`UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` also work) |
+| `NEXT_PUBLIC_SITE_URL` | Overrides the site URL, which defaults to `https://abidshaikh.dev` |
 
-## Tech Stack
+Never commit `.env.local`, and never prefix a secret with `NEXT_PUBLIC_`.
 
-- **Framework:** Next.js 16
-- **Styling:** Tailwind CSS 4
-- **UI Components:** Radix UI
-- **Animations:** Framer Motion
-- **Content:** MDX with Next MDX Remote
-- **Code Highlighting:** Rehype Highlight
-- **Theme Support:** Next Themes
-- **Utilities:** Lucide Icons, Clsx
+## Scripts
 
-## Project Structure
-
-```
-portfolio-v3/
-├── app/          # Routes
-├── components/   # layout, home, pages, shared and blog UI
-├── content/      # Blog posts (MDX)
-├── hooks/        # React hooks
-├── lib/          # Site content and helpers
-├── styles/       # CSS
-├── public/       # Static assets
-└── docs/         # Documentation
-```
-
-See [docs/architecture.md](docs/architecture.md) for how it fits together and where to change things.
-
-## Available Scripts
-
-| Script | Description |
-|--------|-------------|
-| `npm run dev` | Start development server |
-| `npm run build` | Build for production |
-| `npm start` | Run production server |
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
 | `npm run lint` | Run ESLint |
 
-## Features
+## Project structure
 
-- Responsive design
-- Dark theme
-- Smooth animations
-- MDX-based content management
-- Project showcase
-- Fast performance with Next.js optimization
+```
+app/          Routes, sitemap, robots and share image
+components/   Layout, home, inner page, blog and shared UI
+content/      Blog posts (MDX)
+lib/          Site content, SEO and blog helpers
+hooks/        React hooks
+styles/       CSS
+public/       Images, video and other static files
+docs/         Architecture notes
+```
 
-## License
+## Editing content
 
-This project is open source and available under the MIT License.
+| To change | Edit |
+|-----------|------|
+| Profile, projects, experience, education | `lib/profile.js` |
+| Home page text and media | `lib/site.js` |
+| Case studies, services, industries | `lib/pages.js` |
+| Blog posts | `content/blogs/*.mdx` |
+
+A new `.mdx` file in `content/blogs/` is added to the blog and the sitemap on the next build. See [docs/architecture.md](docs/architecture.md) for how everything fits together.
 
 ## Contact
 
-For inquiries or questions, visit [abidshaikh.dev](https://abidshaikh.dev) or reach out through GitHub.
+- Website: [abidshaikh.dev](https://abidshaikh.dev)
+- GitHub: [Abid-sh84](https://github.com/Abid-sh84)
+- LinkedIn: [shkabid40](https://www.linkedin.com/in/shkabid40/)
+- X: [@shkabid40](https://x.com/shkabid40)
+
+---
+
+© Abid Shaikh. All rights reserved.
